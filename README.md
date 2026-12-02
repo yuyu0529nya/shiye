@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-拾页是一个中文笔记网站，收录了 Qilin 公开数据集里的近 200 万篇小红书笔记。想去成都玩两天，可以搜「成都旅行攻略」，看看别人怎么安排行程、选住处。发现页会根据最近的阅读记录推荐笔记。你可以切换用户，看看不同的人会刷到什么。
+拾页是一套基于 Qilin 公开数据集的中文笔记搜索与推荐系统。搜索「成都旅行攻略」时，系统结合关键词和语义，从近 200 万篇小红书笔记中找出路线、住宿和行程。切到发现页，同一个笔记库又能根据用户最近读过的内容，生成个性化推荐。
 
 点开笔记详情，还能看到它的名次是怎么变的。比如在一次「咖啡」搜索中，《你喝的是几档咖啡》第一轮只排到第 85，模型重新打分后，它升到了第 3 位。
 
@@ -18,11 +18,11 @@
 
 </details>
 
-[排序效果](#排序效果) · [全库搜索](#全库搜索) · [个性化推荐](#个性化推荐) · [本地运行](#本地运行)
+[数据与下载](#数据集与下载) · [排序效果](#排序效果) · [全库搜索](#全库搜索) · [推荐](#个性化推荐) · [本地运行](#本地运行)
 
 ## 排序效果
 
-给两种方法同一组笔记，看谁能把用户点过的内容排得更靠前。一种按字词匹配打分（BM25），另一种用拾页的模型打分。我们比较了 **6,192 次搜索**和 **11,115 次推荐**。
+在 Qilin 的 **6,192 次搜索**和 **11,115 次推荐**测试请求上，字符 BM25 和拾页使用相同的候选笔记与点击标注。搜索模型同时读取查询和笔记内容，推荐模型利用阅读历史判断兴趣。下表的提升幅度以拾页在这批公开候选上复跑的 BM25 为基准。
 
 | 排序方法 | 搜索 MRR@10 | 推荐 MRR@10 |
 | --- | ---: | ---: |
@@ -58,7 +58,7 @@ MRR@10 只看前十名。从榜首往下数，第一篇用户点过的笔记排�
 
 ## 个性化推荐
 
-推荐时，用户没有输入搜索词。我们按时间重放 **4,715 位用户的 12,516 次推荐请求**。每次只看当时已经知道的阅读记录，从全库挑出 100 篇，再和用户随后点开的笔记核对。
+推荐没有显式查询词。我们按时间回放 **4,715 位用户的 12,516 次推荐请求**，每次只使用当时可见的阅读历史，从全库选出 100 篇，再与用户随后点开的笔记核对。下表的找回比例按请求取平均，命中次数按请求累加。
 
 | 怎么推荐 | 平均找回比例 | 命中次数 |
 | --- | ---: | ---: |
@@ -66,13 +66,45 @@ MRR@10 只看前十名。从榜首往下数，第一篇用户点过的笔记排�
 | 优先参考刚读过的笔记 | **5.0400%** | **1,827** |
 | 保留前 90 篇，只在末尾补入新笔记 | 4.9669% | 1,788 |
 
-优先参考刚读过的笔记，多命中了 **72 次**。这个结果来自已经用过多轮的历史数据。只改最后十个位置的方案在这里也多命中 33 次，可换到另外留出的 97 次长会话，命中就从 21 次降到了 20 次。我们因此保留了网页现有的推荐方式。它在同一批请求上已把找回比例从 4.7440% 提到 4.8588%。实际用户会不会多点，还要靠线上实验验证。[推荐实验与完整结果](docs/reading-history.md) · [默认版本的对照](docs/experiments/benchmarks/recommendation-holdout.json)
+优先参考最近阅读的方案比默认版多命中 **72 次**。不过，这批日志已经用于多轮开发。另一种只改榜尾的方案在同一批请求上多命中 33 次，在另外留出的 97 次长会话中，命中却从 21 次降到 20 次。网页因此沿用稳定版。它在相同输入下已将上一版的找回比例从 4.7440% 提到 4.8588%。线上点击率的变化仍需通过 A/B 测试验证。[推荐实验与完整结果](docs/reading-history.md) · [默认版本的对照](docs/experiments/benchmarks/recommendation-holdout.json)
 
 **翻到第二页要等多久？** 阅读记录相同时，服务器可以复用上次找出的候选笔记。在 64 位用户的 256 对推荐页面上核对后，两版给出的笔记和顺序都一样。优化后，95% 的第二页请求在 **10.95 毫秒**内得到服务器响应，原来这个时间是 **14.47 毫秒**。[翻页测速](docs/experiments/feed-pages.json)
 
+## 数据集与下载
+
+Qilin 来自小红书与清华大学研究团队，论文发表于 SIGIR 2025。数据覆盖 **1,983,938 篇笔记、15,482 位用户和 5,006,181 张图片**。搜索与推荐记录包含近期读过的笔记、当次展示的结果以及点击等反馈，因此可以把用户当时看到的内容与后来点开的内容对应起来。[论文与数据说明](https://arxiv.org/html/2503.00501v1) · [官方数据卡](https://huggingface.co/datasets/THUIR/Qilin)
+
+| 官方切分 | 训练请求 | 测试请求 |
+| --- | ---: | ---: |
+| 搜索 | 44,024 | 6,192 |
+| 推荐 | 83,437 | 11,115 |
+
+上面的候选排序使用官方测试集。全库推荐的 **12,516 次请求**则取自推荐训练日志的较晚时段，用来还原每次请求发生时系统能够看到的阅读历史。[官方切分说明](https://github.com/RED-Search/Qilin#dataset-overview) · [拾页的时间切分与评测方法](docs/reading-history.md#全库回放)
+
+按用途下载，可以省去大部分准备工作。
+
+- **跑 CPU 推荐基线**只需要一份约 **63 MiB** 的阅读日志，保存到 `datasets/recommendation_train/` 即可。[直接下载 Parquet 文件](https://huggingface.co/datasets/THUIR/Qilin/resolve/2d79000cef450b99f6423357ce86e5c132d32dd5/recommendation_train/train-00000-of-00001.parquet) · [复跑步骤](docs/reading-history.md#用公开数据跑一个-cpu-对照)
+- **启动文本网页**需要 `notes`、`user_feat`、`search_train` 和 `recommendation_train`。这四个目录共 8 个 Parquet 文件，下载量约 **1.15 GB**。保留目录结构，放在仓库根目录的 `datasets/` 下。[Hugging Face 文件目录](https://huggingface.co/datasets/THUIR/Qilin/tree/2d79000cef450b99f6423357ce86e5c132d32dd5)
+- **复测公开候选排序**使用 `notes`、`search_test`、`recommendation_test`，以及官方 GitHub 发布的两份相关性标注。标注文件给出每条请求对应的被点击笔记。[搜索标注](https://raw.githubusercontent.com/RED-Search/Qilin/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/datasets/search.test.qrels.csv) · [推荐标注](https://raw.githubusercontent.com/RED-Search/Qilin/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/datasets/recommendation.test.qrels.csv) · [BM25 复测步骤](docs/reading-history.md#复跑搜索和推荐的字符-bm25)
+- **显示笔记封面**时，再从作者提供的百度网盘下载图片包，提取码为 `cyh6`。解压到仓库根目录的 `image/`，保留包内相对路径。[百度网盘图片包](https://pan.baidu.com/s/1OC098qc2seV_FQlEo5ZBlg?pwd=cyh6) · [作者发布说明](https://github.com/RED-Search/Qilin#-news)
+
+<details>
+<summary>用一条命令下载文本网页所需的四个目录</summary>
+
+安装 Hugging Face 的 `hf` 命令行工具后，在拾页仓库根目录执行。这里固定了数据版本，方便复现。[官方 CLI 安装说明](https://huggingface.co/docs/huggingface_hub/guides/cli)
+
+```bash
+hf download THUIR/Qilin --repo-type dataset \
+  --revision 2d79000cef450b99f6423357ce86e5c132d32dd5 --local-dir datasets \
+  --include 'notes/*.parquet' --include 'user_feat/*.parquet' \
+  --include 'search_train/*.parquet' --include 'recommendation_train/*.parquet'
+```
+
+</details>
+
 ## 本地运行
 
-**想逛网页**，先按指南下载笔记、建立索引，再启动服务。在浏览器里选一位用户，就可以开始搜索和看推荐。[网页启动指南](docs/engineering.md#运行文本检索网页)
+**体验网页**时，先用上面的四个数据目录构建 SQLite 索引，再启动 FastAPI 和 Vue 页面。文本版支持 BM25 搜索和基于阅读记录的推荐。复现全库模型版还需准备对应的向量索引和排序权重。[网页启动指南](docs/engineering.md#运行文本检索网页) · [训练与部署](docs/engineering.md#训练与部署)
 
 **想核对分数**，在仓库根目录运行下面这条命令。仓库里附有汇总好的命中记录，用 Python 标准库就能重新算出五种推荐方法的分数。
 
@@ -80,6 +112,8 @@ MRR@10 只看前十名。从榜首往下数，第一篇用户点过的笔记排�
 python3 src/backend/offline/verify_reading_metrics.py docs/experiments
 ```
 
-也可以下载一份约 63 MiB 的公开阅读日志，在 CPU 上从头训练一个推荐基线。[CPU 实验步骤](docs/reading-history.md#用公开数据跑一个-cpu-对照) · [训练与部署](docs/engineering.md#训练与部署)
+## 引用与许可
 
-[Qilin 数据集](https://huggingface.co/datasets/THUIR/Qilin) · [Qilin 论文](https://arxiv.org/abs/2503.00501) · [官方基线代码](https://github.com/RED-Search/Qilin) · [MIT 许可](LICENSE)
+使用 Qilin 开展研究时，可引用 Jia Chen 等人的论文 *Qilin: A Multimodal Information Retrieval Dataset with APP-level User Sessions*（SIGIR 2025）。[会议论文与 DOI](https://doi.org/10.1145/3726302.3730279) · [公开全文](https://arxiv.org/abs/2503.00501) · [作者提供的 BibTeX](https://github.com/RED-Search/Qilin#citation)
+
+拾页代码采用 MIT 许可。Qilin 数据卡顶部的许可标签为 Apache-2.0，正文的 License 段落写的是 MIT。数据与图片的再分发条款应以发布方确认为准。[拾页代码许可](LICENSE) · [Qilin 数据卡与许可说明](https://huggingface.co/datasets/THUIR/Qilin#license)

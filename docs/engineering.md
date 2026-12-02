@@ -28,7 +28,7 @@
      --host 127.0.0.1 --port 18080 --baseline-index outputs/text-baseline.sqlite3
    ```
 
-如果要显示封面，将图片解压在 `image/` 并保留原始相对路径。要复跑公开候选排序，还需要 `search_test` 和 `recommendation_test`。[清华云盘图片包](https://cloud.tsinghua.edu.cn/d/af72ab5dbba1460da6c0/) · [百度网盘图片包（提取码 cyh6）](https://pan.baidu.com/s/1OC098qc2seV_FQlEo5ZBlg?pwd=cyh6) · [BM25 复测步骤](reading-history.md#复跑搜索和推荐的字符-bm25)
+如果要显示封面，从作者提供的百度网盘下载图片包（提取码 `cyh6`），解压在 `image/` 并保留原始相对路径。复跑公开候选排序还需要 `search_test`、`recommendation_test` 和官方点击标注。[百度网盘图片包](https://pan.baidu.com/s/1OC098qc2seV_FQlEo5ZBlg?pwd=cyh6) · [数据与标注下载](../README.md#数据集与下载) · [BM25 复测步骤](reading-history.md#复跑搜索和推荐的字符-bm25)
 
 ### 前端开发
 
