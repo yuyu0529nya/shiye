@@ -1,0 +1,151 @@
+{
+  "split": "public",
+  "requests": 11115,
+  "candidate_pairs": 179401,
+  "notes_encoded": 0,
+  "selected": [
+    "adapted_bge",
+    0.5
+  ],
+  "best_adapted": [
+    "adapted_bge",
+    0.5
+  ],
+  "options": {
+    "hybrid/0": {
+      "metrics": {
+        "MRR@10": 0.5936110218566232,
+        "MAP@10": 0.4707373510116091,
+        "Recall@10": 0.7926862193352201,
+        "Precision@10": 0.2333783175888278,
+        "MRR@100": 0.5961576477909701,
+        "MAP@100": 0.51854911977891,
+        "Recall@100": 1.0,
+        "Precision@100": 0.04020062977957351
+      },
+      "paired_vs_hybrid": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "query"
+      }
+    },
+    "adapted_bge/0.5": {
+      "metrics": {
+        "MRR@10": 0.6014432448642844,
+        "MAP@10": 0.48006517354696543,
+        "Recall@10": 0.7989956928498133,
+        "Precision@10": 0.23765182186233133,
+        "MRR@100": 0.6037130026918345,
+        "MAP@100": 0.526666001169623,
+        "Recall@100": 1.0,
+        "Precision@100": 0.04020062977957351
+      },
+      "paired_vs_hybrid": {
+        "delta": 0.007832223007661605,
+        "ci95": [
+          0.0025288818097535114,
+          0.012892607505091178
+        ],
+        "unit": "query"
+      },
+      "paired_vs_same_weight_original_bge": {
+        "delta": 0.015734885647166352,
+        "ci95": [
+          0.010257103058727056,
+          0.02156708572512367
+        ],
+        "unit": "query"
+      }
+    },
+    "original_bge/0.5": {
+      "metrics": {
+        "MRR@10": 0.5857083592171184,
+        "MAP@10": 0.4654006276516364,
+        "Recall@10": 0.7899342506322516,
+        "Precision@10": 0.23228070175437024,
+        "MRR@100": 0.5882904000004573,
+        "MAP@100": 0.5130883404354203,
+        "Recall@100": 1.0,
+        "Precision@100": 0.04020062977957351
+      },
+      "paired_vs_hybrid": {
+        "delta": -0.007902662639504746,
+        "ci95": [
+          -0.012909584322804599,
+          -0.0028104779947030444
+        ],
+        "unit": "query"
+      }
+    }
+  },
+  "model": {
+    "source": {
+      "scene": "recommendation",
+      "validation_starts_at": 1732696602.0,
+      "last_request_end": 1732696599.0,
+      "sources": {
+        "train-00000-of-00001.parquet": {
+          "bytes": 65785413,
+          "sha256": "42b3679342c369c5df3802355a5fd0029dcedc5709a2248497ae1ac6fe56533d"
+        }
+      },
+      "served_documents_sha256": "61c4e8105fd1eb46d59f641651b2fdb14b7de1e6708a39ef5c25984b4b80d907",
+      "document_count": 162839,
+      "seed": 679,
+      "eligible_requests": 55055,
+      "requests": 18000,
+      "query_chars": 96,
+      "positive_exposures": 38581,
+      "negative_exposures": 62984,
+      "train": {
+        "bytes": 36263868,
+        "sha256": "a254aad0562b53aa89ec7e286e6b1dc07e888b7ac53cdacca84a0d96ba8eb432"
+      }
+    },
+    "base_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+    "adapter": {
+      "bytes": 1052392,
+      "sha256": "29a0a3f9ad0ab10a7e4e50399573bf51be0973701965a3abff7c7b2935f185f9"
+    },
+    "seed": 498,
+    "max_tokens": 384,
+    "lora_last_layers": 8,
+    "lora_rank": 8,
+    "lora_gain": 16,
+    "learning_rate": 0.0001,
+    "batch_groups": 12,
+    "steps": 1500,
+    "requests_seen": 18000,
+    "first_batch_loss": 2.6468398571014404,
+    "last_batch_loss": 1.329250693321228,
+    "trainable_parameters": 262144,
+    "epochs_requested": 1,
+    "smoke_max_steps": null
+  },
+  "scores": {
+    "bytes": 4395546,
+    "sha256": "98bdf8d915fcdf6a8dc7bb9fbb00e8a327723bfa7b70ace355c2257e1a81b0c8"
+  },
+  "embedding_check": {
+    "in_topic_cosine": 0.7795684337615967,
+    "unrelated_cosine": 0.1917785406112671
+  },
+  "old_hybrid": {
+    "bytes": 4247,
+    "sha256": "53034b24e564c3b506f20308b4299f8a3f7a9fee36b38a7a5ded7c6073c7816a"
+  },
+  "old_text_model": {
+    "bytes": 322077,
+    "sha256": "9a293eee3164c1578acf9653fd9d21854cc745c5b479d7d8b0c79d8c2701d0a0"
+  },
+  "frozen_validation": {
+    "bytes": 7950,
+    "sha256": "da41b9714c67744608614be89a54fc1292e80cdde72fa8b6dd940c74576b8216"
+  },
+  "previous_public_mrr10": 0.5936110218566232,
+  "replayed_public_mrr10": 0.5936110218566232,
+  "public_hybrid_mrr10_difference": 0.0
+}
