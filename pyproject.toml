@@ -1,7 +1,7 @@
 [project]
 name = "qilin"
 version = "0.1.0"
-description = "Add your description here"
+description = "Search and personalized note recommendation on the Qilin dataset"
 requires-python = ">=3.10"
 dependencies = [
     "numpy==1.25.0",
@@ -14,6 +14,7 @@ dependencies = [
     "tqdm",
     "xgboost",
     "lightgbm",
+    "rank-bm25==0.2.2",
     "transformers",
     "pyarrow>=22.0.0",
     "duckdb>=1.4.3",

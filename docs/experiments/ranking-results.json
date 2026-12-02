@@ -1,0 +1,540 @@
+{
+  "protocol_sha256": "037df975bd6a83417f2dc9c5974c2aca7303e553a2280476ae2c6c26e95650ca",
+  "bootstrap": {
+    "unit": "user",
+    "draws": 1000,
+    "seed": 423
+  },
+  "splits": {
+    "validation": {
+      "requests": 1013,
+      "users": 580,
+      "changed_history": 615,
+      "reading_target_overlap": 0,
+      "models": {
+        "stable": {
+          "recall_at_100": 0.04515617331619595,
+          "mrr_at_10": 0.004549585546624046,
+          "hits_at_100": 99,
+          "net_hits": 0,
+          "recall": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "better_requests": 0,
+          "worse_requests": 0
+        },
+        "recent": {
+          "recall_at_100": 0.051450465839511184,
+          "mrr_at_10": 0.005566132343032638,
+          "hits_at_100": 113,
+          "net_hits": 14,
+          "recall": {
+            "delta": 0.006294292523315228,
+            "ci95": [
+              -0.0005888849890958439,
+              0.013424439492341426
+            ]
+          },
+          "mrr": {
+            "delta": 0.001016546796408593,
+            "ci95": [
+              -0.0004949520586232106,
+              0.002812437654928095
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.006294292523315228,
+            "ci95": [
+              -0.0005888849890958439,
+              0.013424439492341426
+            ]
+          },
+          "better_requests": 30,
+          "worse_requests": 15
+        },
+        "interleaved": {
+          "recall_at_100": 0.049461246328080424,
+          "mrr_at_10": 0.0065313621335339,
+          "hits_at_100": 107,
+          "net_hits": 8,
+          "recall": {
+            "delta": 0.0043050730118844634,
+            "ci95": [
+              -0.001588160196235889,
+              0.010828607421565509
+            ]
+          },
+          "mrr": {
+            "delta": 0.001981776586909854,
+            "ci95": [
+              -0.00020914936560023845,
+              0.004823410802075619
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0043050730118844634,
+            "ci95": [
+              -0.001588160196235889,
+              0.010828607421565509
+            ]
+          },
+          "better_requests": 21,
+          "worse_requests": 12
+        },
+        "fused": {
+          "recall_at_100": 0.04788103154450927,
+          "mrr_at_10": 0.004549585546624046,
+          "hits_at_100": 108,
+          "net_hits": 9,
+          "recall": {
+            "delta": 0.0027248582283133124,
+            "ci95": [
+              -0.003656189642247001,
+              0.009203323948295213
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0027248582283133124,
+            "ci95": [
+              -0.003656189642247001,
+              0.009203323948295213
+            ]
+          },
+          "better_requests": 20,
+          "worse_requests": 11
+        }
+      }
+    },
+    "holdout": {
+      "requests": 12516,
+      "users": 4715,
+      "changed_history": 8102,
+      "reading_target_overlap": 1,
+      "models": {
+        "stable": {
+          "recall_at_100": 0.048588162937192904,
+          "mrr_at_10": 0.009201079760763366,
+          "hits_at_100": 1755,
+          "net_hits": 0,
+          "recall": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "better_requests": 0,
+          "worse_requests": 0
+        },
+        "recent": {
+          "recall_at_100": 0.05039979523487341,
+          "mrr_at_10": 0.009818733608282984,
+          "hits_at_100": 1827,
+          "net_hits": 72,
+          "recall": {
+            "delta": 0.001811632297680515,
+            "ci95": [
+              -8.299101161975447e-06,
+              0.0035349913828350015
+            ]
+          },
+          "mrr": {
+            "delta": 0.0006176538475196195,
+            "ci95": [
+              -0.00046197787574185704,
+              0.0016428836772253389
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0018117770545560787,
+            "ci95": [
+              -8.299197672750755e-06,
+              0.0035349983479762244
+            ]
+          },
+          "better_requests": 343,
+          "worse_requests": 283
+        },
+        "interleaved": {
+          "recall_at_100": 0.04931223989485986,
+          "mrr_at_10": 0.009668893657388385,
+          "hits_at_100": 1787,
+          "net_hits": 32,
+          "recall": {
+            "delta": 0.0007240769576669601,
+            "ci95": [
+              -0.0008965850047368675,
+              0.0023001135055032355
+            ]
+          },
+          "mrr": {
+            "delta": 0.00046781389662501846,
+            "ci95": [
+              -0.0005195009474101758,
+              0.0013751768494283236
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.000724134814395499,
+            "ci95": [
+              -0.0008965868860082396,
+              0.0023004806963387134
+            ]
+          },
+          "better_requests": 273,
+          "worse_requests": 244
+        },
+        "fused": {
+          "recall_at_100": 0.049799935358773535,
+          "mrr_at_10": 0.009201079760763366,
+          "hits_at_100": 1799,
+          "net_hits": 44,
+          "recall": {
+            "delta": 0.0012117724215806305,
+            "ci95": [
+              -0.00017676535380228755,
+              0.0025379518335575265
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0012118692471836336,
+            "ci95": [
+              -0.00017680871064028664,
+              0.002537956865537011
+            ]
+          },
+          "better_requests": 224,
+          "worse_requests": 188
+        }
+      },
+      "recall_with_common_cold_route": {
+        "stable": 0.050226453227208985,
+        "recent": 0.0520380855248895,
+        "interleaved": 0.05095053018487594,
+        "fused": 0.051438225648789616
+      }
+    },
+    "crossing": {
+      "requests": 214,
+      "users": 214,
+      "changed_history": 146,
+      "reading_target_overlap": 1,
+      "models": {
+        "stable": {
+          "recall_at_100": 0.05583546038046776,
+          "mrr_at_10": 0.032398753894081,
+          "hits_at_100": 45,
+          "net_hits": 0,
+          "recall": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "better_requests": 0,
+          "worse_requests": 0
+        },
+        "recent": {
+          "recall_at_100": 0.07857668183049393,
+          "mrr_at_10": 0.02663551401869159,
+          "hits_at_100": 58,
+          "net_hits": 13,
+          "recall": {
+            "delta": 0.02274122145002617,
+            "ci95": [
+              -0.0008567629629484033,
+              0.04896481104701714
+            ]
+          },
+          "mrr": {
+            "delta": -0.0057632398753894075,
+            "ci95": [
+              -0.02009345794392523,
+              0.00529595015576324
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.022847987747913613,
+            "ci95": [
+              0.00021482484788637514,
+              0.047833838490806614
+            ]
+          },
+          "better_requests": 19,
+          "worse_requests": 6
+        },
+        "interleaved": {
+          "recall_at_100": 0.07311130499276097,
+          "mrr_at_10": 0.03428089304257529,
+          "hits_at_100": 55,
+          "net_hits": 10,
+          "recall": {
+            "delta": 0.017275844612293208,
+            "ci95": [
+              -0.005970175333493089,
+              0.043329633113511616
+            ]
+          },
+          "mrr": {
+            "delta": 0.0018821391484942888,
+            "ci95": [
+              -0.01624123831775701,
+              0.020009086188992716
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.017356951863994115,
+            "ci95": [
+              -0.005679131119271965,
+              0.042144220542107855
+            ]
+          },
+          "better_requests": 15,
+          "worse_requests": 5
+        },
+        "fused": {
+          "recall_at_100": 0.0811885818723005,
+          "mrr_at_10": 0.032398753894081,
+          "hits_at_100": 57,
+          "net_hits": 12,
+          "recall": {
+            "delta": 0.025353121491832758,
+            "ci95": [
+              0.008117914699936344,
+              0.04581387190308735
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.02547215023123103,
+            "ci95": [
+              0.008376029291522247,
+              0.04656153966013119
+            ]
+          },
+          "better_requests": 17,
+          "worse_requests": 5
+        }
+      }
+    },
+    "reserve": {
+      "requests": 108,
+      "users": 108,
+      "changed_history": 66,
+      "reading_target_overlap": 0,
+      "models": {
+        "stable": {
+          "recall_at_100": 0.023613988891766666,
+          "mrr_at_10": 0.0030864197530864196,
+          "hits_at_100": 15,
+          "net_hits": 0,
+          "recall": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "better_requests": 0,
+          "worse_requests": 0
+        },
+        "recent": {
+          "recall_at_100": 0.022620291231402342,
+          "mrr_at_10": 0.0030864197530864196,
+          "hits_at_100": 16,
+          "net_hits": 1,
+          "recall": {
+            "delta": -0.000993697660364327,
+            "ci95": [
+              -0.009093434343434343,
+              0.005826728826728826
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": -0.000993697660364327,
+            "ci95": [
+              -0.009093434343434343,
+              0.005826728826728826
+            ]
+          },
+          "better_requests": 3,
+          "worse_requests": 2
+        },
+        "interleaved": {
+          "recall_at_100": 0.023142608420386197,
+          "mrr_at_10": 0.0030864197530864196,
+          "hits_at_100": 15,
+          "net_hits": 0,
+          "recall": {
+            "delta": -0.0004713804713804714,
+            "ci95": [
+              -0.002525252525252525,
+              0.0011111111111111111
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": -0.0004713804713804714,
+            "ci95": [
+              -0.002525252525252525,
+              0.0011111111111111111
+            ]
+          },
+          "better_requests": 1,
+          "worse_requests": 1
+        },
+        "fused": {
+          "recall_at_100": 0.020586923364701144,
+          "mrr_at_10": 0.0030864197530864196,
+          "hits_at_100": 13,
+          "net_hits": -2,
+          "recall": {
+            "delta": -0.0030270655270655273,
+            "ci95": [
+              -0.008386752136752136,
+              0.0
+            ]
+          },
+          "mrr": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall_without_history_target_overlap": {
+            "delta": -0.0030270655270655273,
+            "ci95": [
+              -0.008386752136752136,
+              0.0
+            ]
+          },
+          "better_requests": 0,
+          "worse_requests": 2
+        }
+      },
+      "new_cohort": {
+        "selection_ends_before": 1732701209,
+        "regular_holdout_start": 1732705075.0,
+        "eligible_requests_before_exclusions": 116,
+        "previous_boundary_users_excluded": 391,
+        "overlap_with_previous_boundary_users": 0,
+        "shared_click_events_with_other_requests": 0,
+        "regular_validation_requests_checked": 10609,
+        "requests": 108,
+        "users": 108,
+        "clicked_request_note_pairs": 452,
+        "distinct_click_events": 452,
+        "request_id_sha256": "42a8125a3453c8a399d48f5a3a64c887fd1675ef007cc5397eb8b28e90d280e3",
+        "event_sha256": "7b20fb038234ea36fab4c296048974ead6c9b763c579ad7fde7183fa6e34dc58",
+        "previous_boundary": {
+          "bytes": 3717,
+          "sha256": "ceb5da2b37c7934d279a286cb316e7593060b926010a9f8a16f3b91ff2331990"
+        },
+        "starts_before": 1732701761,
+        "excluded_additional_users": 800
+      },
+      "rankings_sha256": {
+        "stable": "37d1acece47168e3c1968f1fbc53352fa52c31a4ddfb56b696b9973dbcd8c2e9",
+        "recent": "1d894e1cc32b1fe61eed40945229c423e42d3df939e640eca61b6bade45050ad",
+        "interleaved": "4f6361e9ad92ff29353c973848fdf34e2e888e841b65c59e23ef163e76bf8214",
+        "fused": "ce6adcab5b08909be34eb8932461933ae57589ad2efd69e5980ad898a6b99f04"
+      }
+    }
+  },
+  "primary_offline_gate_pass": false
+}

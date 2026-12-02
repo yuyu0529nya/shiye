@@ -1,0 +1,10 @@
+{
+  "primary": "Keep the first 10 stable notes; alternate unique results from the request-history and stable top 100, taking the request-history stream first.",
+  "single_pass_comparator": "Alternate catalog-valid recent and saved history, starting with the most recent client read, then run the same ranking chain once.",
+  "baseline": "Frozen server-history ranking with ordinary cold fallback in all arms.",
+  "head_rule": "Require identical stable first ten for every primary request.",
+  "regular_gate": "Require a strictly positive lower 95% paired-user bootstrap bound on Recall@100 and a positive net number of hits.",
+  "reserved_gate": "Require positive Recall@100 deltas after removing any reading-target overlap, on both the 214 reused and the newly isolated crossing cohorts.",
+  "publication": "Publish the tested methods, costs and evidence as offline research. A change to live serving requires independent traffic and latency validation.",
+  "reserved_interval": "Start at or after the midpoint between the original tail fit cutoff and the v253 selection cutoff, start before the v253 selection cutoff, cross the original training-log holdout boundary. Remove the users and overlapping events from the three earlier boundary studies. No training or parameter selection in this experiment."
+}

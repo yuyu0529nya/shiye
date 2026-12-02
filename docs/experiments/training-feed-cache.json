@@ -1,0 +1,22 @@
+{
+  "users": 256,
+  "compared_candidates": 518058,
+  "seed": 254,
+  "full_candidate_payloads_equal": true,
+  "repeat_queries": 0,
+  "cached_histories": 64,
+  "timing_ms": {
+    "uncached": {
+      "median": 0.18010199999999998,
+      "p95": 0.328745
+    },
+    "first_request": {
+      "median": 0.17728500000000003,
+      "p95": 0.31909975
+    },
+    "repeat_request": {
+      "median": 0.004532,
+      "p95": 0.0102265
+    }
+  }
+}

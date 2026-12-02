@@ -250,8 +250,8 @@ async function engage(kind: keyof typeof actionLabels) {
         <button class="btn" @click="goHomeKeepFeed">{{ copy.backHome }}</button>
         <div class="meta">{{ sceneRef === 'search' ? '来自搜索' : '来自推荐' }} · 请求 {{ requestIdRef }}</div>
       </div>
-      <div class="detail-layout">
-        <figure class="detail-media">
+      <div class="detail-layout" :class="{ 'detail-layout-text': !imageList().length }">
+        <figure v-if="imageList().length" class="detail-media">
       <div class="img-pager" :class="{ 'img-pager-multiple': imageList().length > 1 }">
         <button v-if="imageList().length > 1" class="btn img-nav-btn" aria-label="上一张" @click="moveImage(-1)">‹</button>
         <div class="img-stage-shell">
@@ -281,6 +281,7 @@ async function engage(kind: keyof typeof actionLabels) {
         </figure>
         <div class="detail-copy">
           <h1 class="note-title">{{ detail.title || copy.noTitle }}</h1>
+          <p v-if="!imageList().length && detail.source_image_count" class="meta">原图暂不可用</p>
           <ul v-if="currentPlaceholderTags().length" class="note-topics" aria-label="笔记话题">
             <li v-for="tag in currentPlaceholderTags()" :key="tag">#{{ tag }}</li>
           </ul>
@@ -333,6 +334,7 @@ async function engage(kind: keyof typeof actionLabels) {
 <style scoped>
 .detail-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 12px; margin-bottom: 20px; }
 .detail-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); align-items: start; gap: 27px; }
+.detail-layout-text { grid-template-columns: 1fr; }
 .detail-media { min-width: 0; margin: 0; }
 .img-pager { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-items: center; }
 .img-pager-multiple { grid-template-columns: auto minmax(0, 1fr) auto; }

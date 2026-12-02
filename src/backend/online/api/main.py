@@ -16,15 +16,14 @@ import threading
 import time
 from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 import duckdb
 from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse, JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from backend.online.pipeline import OnlineRuntimeRegistry  # noqa: E402
 from backend.online.metrics_snapshot import load_metrics_snapshot, MetricsVersionMismatch
 from backend.online.config import DEFAULT_GBDT_TOPN, DEFAULT_RECALL_RANK_CAP
 
@@ -39,15 +38,30 @@ class BehaviorDeleteItem(BaseModel):
 	request_id: int | None = None
 
 
+class RecommendationContext(BaseModel):
+	recent_note_ids: list[Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]] = Field(max_length=20)
+	exclude_note_ids: list[Annotated[int, Field(strict=True, ge=0, le=2**63 - 1)]] = Field(default_factory=list, max_length=200)
+
+
 class BatchBehaviorDeletePayload(BaseModel):
 	user_idx: int
 	items: list[BehaviorDeleteItem]
 
 
 class AppContext:
-	def __init__(self, tag: str, gbdt_topn: int, recall_rank_cap: int):
-		# 统一运行时注册器
-		self.registry = OnlineRuntimeRegistry(default_tag=tag, gbdt_topn=gbdt_topn, recall_rank_cap=recall_rank_cap)
+	def __init__(self, tag: str, gbdt_topn: int, recall_rank_cap: int, baseline_index: Path | None = None,
+				 ranking_config: Path | None = None):
+		if ranking_config is not None and baseline_index is None:
+			raise ValueError("A Qilin ranking configuration requires the text baseline index")
+		self.text_baseline = baseline_index is not None
+		if baseline_index is not None:
+			from backend.online.text_baseline import TextBaselineRuntime
+
+			self.registry = TextBaselineRuntime(baseline_index, tag, BASE_DIR / "image", ranking_config)
+		else:
+			from backend.online.pipeline import OnlineRuntimeRegistry
+
+			self.registry = OnlineRuntimeRegistry(default_tag=tag, gbdt_topn=gbdt_topn, recall_rank_cap=recall_rank_cap)
 		self.scene_default_tags = {
 			"search": self._normalize_tag(os.getenv("QILIN_TAG_SEARCH"), fallback=tag),
 			"rec": self._normalize_tag(os.getenv("QILIN_TAG_REC"), fallback=tag),
@@ -165,6 +179,8 @@ class AppContext:
 		return feature_path, request_path
 
 	def _load_login_user_catalog(self, scene: str) -> list[dict[str, Any]]:
+		if self.text_baseline:
+			return list(self.registry.profiles.values())
 		scene_key = "search" if str(scene) == "search" else "rec"
 		with self._login_user_cache_lock:
 			cached = self._login_user_catalog.get(scene_key)
@@ -270,6 +286,8 @@ class AppContext:
 		threading.Thread(target=_run, daemon=True).start()
 
 	def async_prewarm_user_validation_examples(self, user_idx: int) -> None:
+		if self.text_baseline:
+			return
 		uid = int(user_idx)
 		if uid < 0:
 			return
@@ -565,8 +583,11 @@ def create_app(
 	tag: str = "hard",
 	gbdt_topn: int = DEFAULT_GBDT_TOPN,
 	recall_rank_cap: int = DEFAULT_RECALL_RANK_CAP,
+	baseline_index: Path | None = None,
+	ranking_config: Path | None = None,
 ) -> FastAPI:
-	ctx = AppContext(tag=tag, gbdt_topn=gbdt_topn, recall_rank_cap=recall_rank_cap)
+	ctx = AppContext(tag=tag, gbdt_topn=gbdt_topn, recall_rank_cap=recall_rank_cap,
+					 baseline_index=baseline_index, ranking_config=ranking_config)
 
 	app = FastAPI(title="Qilin Online API", version="0.0.1")
 	app.state.ctx = ctx
@@ -734,6 +755,22 @@ def create_app(
 			raise HTTPException(status_code=400, detail=str(e)) from e
 		except KeyError as e:
 			raise HTTPException(status_code=404, detail=str(e)) from e
+
+	@app.post("/api/recommendation/context-feed")
+	def context_feed(context: RecommendationContext, user_idx: int = Query(...), page: int = Query(1, ge=1),
+	                 page_size: int = Query(20, ge=20, le=40)):
+		t0 = time.perf_counter()
+		use_tag = _resolve_tag(scene="rec", explicit_tag="")
+		pipeline = app.state.ctx.get_runtime(use_tag).get_pipeline("rec")
+		ranker = getattr(getattr(pipeline, "runtime", None), "ranker", None)
+		if not getattr(ranker, "request_context_endpoint", None):
+			raise HTTPException(status_code=404, detail="Request-context recommendation is disabled")
+		try:
+			payload = pipeline.build_feed(user_idx=user_idx, query="", page=page, page_size=page_size,
+				recent_note_ids=list(dict.fromkeys(context.recent_note_ids)), exclude_note_ids=context.exclude_note_ids)
+		except KeyError as error:
+			raise HTTPException(status_code=404, detail=str(error)) from error
+		return {"ok": True, "scene": "rec", "tag": use_tag, "feed": payload, "latency_ms": (time.perf_counter() - t0) * 1000}
 
 	@app.get("/api/note")
 	def note(
@@ -960,6 +997,8 @@ def create_app(
 		sample_n: int = Query(100),
 		include_val: int = Query(1),
 	):
+		if ctx.text_baseline:
+			raise HTTPException(status_code=503, detail="Model metrics are unavailable in text baseline mode")
 		try:
 			t0 = time.perf_counter()
 			use_tag = _resolve_tag(scene=scene, explicit_tag=tag)
@@ -993,6 +1032,8 @@ def create_app(
 		user_idx: int | None = Query(None),
 		bundle_id: str = "",
 	):
+		if ctx.text_baseline:
+			raise HTTPException(status_code=503, detail="Model validation is unavailable in text baseline mode")
 		try:
 			t0 = time.perf_counter()
 			use_tag = _resolve_tag(scene=scene, explicit_tag=tag)
@@ -1043,6 +1084,8 @@ def create_app(
 	@app.get("/api/validation/note")
 	def validation_note(scene: str = Query("search"), tag: str = Query(""),
 		request_id: int = Query(...), note_idx: int = Query(...), bundle_id: str = ""):
+		if ctx.text_baseline:
+			raise HTTPException(status_code=503, detail="Model validation is unavailable in text baseline mode")
 		try:
 			use_tag = _resolve_tag(scene=scene, explicit_tag=tag)
 			payload, _ = app.state.ctx.get_validation_cached(scene, use_tag, 800, 5, None)
@@ -1122,6 +1165,8 @@ def main() -> None:
 	parser.add_argument("--tag", type=str, default="hard")
 	parser.add_argument("--gbdt-topn", type=int, default=DEFAULT_GBDT_TOPN)
 	parser.add_argument("--recall-rank-cap", type=int, default=DEFAULT_RECALL_RANK_CAP)
+	parser.add_argument("--baseline-index", type=Path, help="Serve the text baseline using this SQLite index")
+	parser.add_argument("--ranking-config", type=Path, help="Rerank the text-baseline candidates using this configuration")
 	args = parser.parse_args()
 
 	import uvicorn
@@ -1131,6 +1176,8 @@ def main() -> None:
 			tag=args.tag,
 			gbdt_topn=args.gbdt_topn,
 			recall_rank_cap=args.recall_rank_cap,
+			baseline_index=args.baseline_index,
+			ranking_config=args.ranking_config,
 		),
 		host=args.host,
 		port=args.port,

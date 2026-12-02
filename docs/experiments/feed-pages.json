@@ -1,0 +1,56 @@
+{
+  "warm_users": 64,
+  "matched_warm_pages": 256,
+  "matched_cold_pages": 18,
+  "matched_search_pages": 12,
+  "matched_fields": [
+    "note IDs",
+    "scores",
+    "stage ranks",
+    "reasons",
+    "result count",
+    "strategy"
+  ],
+  "timing_ms": {
+    "first": {
+      "stable": {
+        "median_ms": 65.76932800817303,
+        "p95_ms": 87.52076514065266
+      },
+      "cached": {
+        "median_ms": 65.59819102403708,
+        "p95_ms": 79.5918142888695
+      }
+    },
+    "next": {
+      "stable": {
+        "median_ms": 6.7703985259868205,
+        "p95_ms": 14.467781543498859
+      },
+      "cached": {
+        "median_ms": 6.168648484162986,
+        "p95_ms": 10.954263192252256
+      }
+    },
+    "deep": {
+      "stable": {
+        "median_ms": 37.4681934772525,
+        "p95_ms": 47.95307753956877
+      },
+      "cached": {
+        "median_ms": 36.0511869948823,
+        "p95_ms": 43.64987097796984
+      }
+    },
+    "repeat": {
+      "stable": {
+        "median_ms": 9.98678000178188,
+        "p95_ms": 16.869629151187837
+      },
+      "cached": {
+        "median_ms": 9.581470978446305,
+        "p95_ms": 12.752261207788251
+      }
+    }
+  }
+}

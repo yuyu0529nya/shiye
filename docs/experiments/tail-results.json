@@ -1,0 +1,136 @@
+{
+  "protocol_sha256": "bca1b002ce4ea30fb37542ce81652bc79dcd6f9ddc288127d7058c8d4ba63272",
+  "splits": {
+    "holdout": {
+      "requests": 12516,
+      "users": 4715,
+      "context_target_overlaps": 1,
+      "old_recall_at_100": 0.048588162937192904,
+      "recall_at_100": 0.04966920959215726,
+      "mrr_at_10": 0.009201079760763366,
+      "net_hits": 33,
+      "old_hits_at_100": 1755,
+      "hits_at_100": 1788,
+      "recall": {
+        "delta": 0.0010810466549643623,
+        "ci95": [
+          0.00027609593030305716,
+          0.0019161847587420245
+        ]
+      },
+      "without_overlap": {
+        "delta": 0.0010811330350406676,
+        "ci95": [
+          0.00027609644822225725,
+          0.0019163371302064517
+        ]
+      },
+      "first_90_preserved": true
+    },
+    "crossing": {
+      "requests": 214,
+      "users": 214,
+      "context_target_overlaps": 1,
+      "old_recall_at_100": 0.05583546038046776,
+      "recall_at_100": 0.05483171334868334,
+      "mrr_at_10": 0.032398753894081,
+      "net_hits": 1,
+      "old_hits_at_100": 45,
+      "hits_at_100": 46,
+      "recall": {
+        "delta": -0.0010037470317844149,
+        "ci95": [
+          -0.012714936932226653,
+          0.007284981373766415
+        ]
+      },
+      "without_overlap": {
+        "delta": -0.0010084594591636851,
+        "ci95": [
+          -0.012880703021548092,
+          0.007805109600884247
+        ]
+      },
+      "first_90_preserved": true
+    },
+    "reserve": {
+      "requests": 108,
+      "users": 108,
+      "context_target_overlaps": 0,
+      "old_recall_at_100": 0.023613988891766666,
+      "recall_at_100": 0.023613988891766666,
+      "mrr_at_10": 0.0030864197530864196,
+      "net_hits": 0,
+      "old_hits_at_100": 15,
+      "hits_at_100": 15,
+      "recall": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "without_overlap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "first_90_preserved": true
+    },
+    "remaining": {
+      "requests": 97,
+      "users": 97,
+      "context_target_overlaps": 0,
+      "old_recall_at_100": 0.05409749185522381,
+      "recall_at_100": 0.05203563618512072,
+      "mrr_at_10": 0.0065292096219931265,
+      "net_hits": -1,
+      "old_hits_at_100": 21,
+      "hits_at_100": 20,
+      "recall": {
+        "delta": -0.002061855670103093,
+        "ci95": [
+          -0.012371134020618558,
+          0.006185567010309279
+        ]
+      },
+      "without_overlap": {
+        "delta": -0.002061855670103093,
+        "ci95": [
+          -0.012371134020618558,
+          0.006185567010309279
+        ]
+      },
+      "first_90_preserved": true,
+      "cohort": {
+        "selection_ends_before": 1732700657,
+        "regular_holdout_start": 1732705075.0,
+        "eligible_requests_before_exclusions": 104,
+        "previous_boundary_users_excluded": 391,
+        "overlap_with_previous_boundary_users": 0,
+        "shared_click_events_with_other_requests": 0,
+        "regular_validation_requests_checked": 10609,
+        "requests": 97,
+        "users": 97,
+        "clicked_request_note_pairs": 470,
+        "distinct_click_events": 470,
+        "request_id_sha256": "a2c6c40c46cf761a9804417dc2c592fa9fbee8e9da95963958e38669cbaccdde",
+        "event_sha256": "30e27f76347a094a505f95c4049574f774a8abe9fffa044594c7b9beb1ab2e3c",
+        "previous_boundary": {
+          "bytes": 3717,
+          "sha256": "ceb5da2b37c7934d279a286cb316e7593060b926010a9f8a16f3b91ff2331990"
+        },
+        "starts_before": 1732701209,
+        "excluded_additional_users": 908
+      },
+      "order_sha256": {
+        "stable": "6dcd5bc39d9e4f4ceb0d8be30d17ca1140db406d9a1e788ce15b72828e9fec61",
+        "recent": "3112b4c184b851c76d945fb58792a622ed0e0b50d305ad6e9ba2eaa46510b746",
+        "bounded": "f7a695252a071c98b4263e6b0eca215dbf8bf1142d3c485aa29abb4e39e2c9a0"
+      }
+    }
+  },
+  "offline_gate_pass": false
+}

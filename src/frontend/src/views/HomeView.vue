@@ -516,13 +516,13 @@ watch(
       <div class="grid note-grid">
         <article v-for="it in items" :key="cardKey(it)" class="card">
           <button type="button" class="note-entry" :aria-label="it.title" @click="openDetail(it)">
-            <span class="note-media">
-              <img v-if="hasCover(it)" :src="api.imageUrl(it.cover_image)" alt="" loading="lazy" @error="markImageBroken(it)" />
-              <span v-else class="note-no-image" aria-hidden="true">{{ it.cover_image ? '封面暂不可用' : '纯文字笔记' }}</span>
+            <span v-if="hasCover(it)" class="note-media">
+              <img :src="api.imageUrl(it.cover_image)" alt="" loading="lazy" @error="markImageBroken(it)" />
             </span>
             <span class="card-preview">
               <span class="card-title">{{ it.title }}</span>
               <span v-if="it.content" class="note-excerpt">{{ it.content }}</span>
+              <span v-if="!hasCover(it) && (it.source_image_count || it.cover_image)" class="note-cover-status">封面暂不可用</span>
             </span>
           </button>
           <div class="card-meta">
@@ -604,8 +604,7 @@ watch(
 .note-entry:focus-visible { outline-offset: -3px; }
 .note-media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: var(--bg-deep); overflow: hidden; }
 .note-media img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 42%; }
-.note-media:has(.note-no-image) { aspect-ratio: 3 / 1; }
-.note-no-image { display: grid; height: 100%; place-items: center; color: var(--muted); font-size: 12px; }
+.note-cover-status { color: var(--muted); font-size: 12px; }
 .card-preview { display: grid; gap: 6px; padding: 14px 16px 0; }
 .card-title, .note-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .card-title { min-height: auto; font-size: 17px; }

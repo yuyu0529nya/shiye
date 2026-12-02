@@ -1,0 +1,6 @@
+{
+  "policy":"Protect the first 90 stable positions. Among the first 30 results of the recent-history view take at most ten not already anywhere in the stable top 100. Append them to the stable ranking and remove the same number of lowest-ranked stable entries.",
+  "stage":"Follow-up after inspecting the original alternating merge. The regular holdout, 214 crossing and 108 reserve requests are reused.",
+  "unopened":"Previously unscored whole crossing requests starting between the frozen tail fit cutoff and 1732701209. Exclude every user scored in the three earlier boundary cohorts and the 108 newly scored this round; remove duplicated click events.",
+  "threshold":"Before considering live testing require the 95% user-paired lower bound for regular Recall@100 above zero, positive net regular hits, and positive Recall@100 deltas on all three crossing windows after any reading-target overlap is removed. Protect the first ten on every request. Serving cost needs separate validation."
+}
