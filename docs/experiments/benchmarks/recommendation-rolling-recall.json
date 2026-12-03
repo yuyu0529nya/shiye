@@ -1,0 +1,296 @@
+{
+  "dataset": "Qilin",
+  "metric": "macro-averaged Recall@100 per request",
+  "metric_units": "recall and differences use fractions from 0 to 1 and -1 to 1 respectively",
+  "baseline": "learned fusion of Qwen and CLIP content retrieval",
+  "method": {
+    "max_route_candidates": 1000,
+    "max_results": 100,
+    "max_replacements_with_history": 5,
+    "preserved_head_with_history": 10,
+    "user_folds": 5,
+    "additional_log_source_folds": 4,
+    "snapshot_interval_seconds": 900,
+    "minimum_ingestion_lag_seconds": 60,
+    "lookback_hours": 24,
+    "click_half_life_hours": 2,
+    "rank_fusion_weights": {
+      "click_recency": 0.35,
+      "history_semantics": 0.65
+    }
+  },
+  "early_selection": {
+    "requests": 4246,
+    "baseline_recall_at_100": 0.057636065642490325,
+    "recall_at_100": 0.05990869454528673,
+    "baseline_hits": 542,
+    "hits": 586,
+    "added_hits": 61,
+    "removed_hits": 17,
+    "recall_delta": 0.002272628902796396,
+    "recall_delta_ci95_by_user": [
+      0.0003766583436268299,
+      0.004268689819839468
+    ]
+  },
+  "tests": {
+    "official_test": {
+      "scope": "full_catalog",
+      "requests": 11115,
+      "recorded_clicks": 44683,
+      "baseline_recall_at_100": 0.05822674147141526,
+      "recall_at_100": 0.06007768828353535,
+      "baseline_hits": 1832,
+      "hits": 1956,
+      "added_hits": 181,
+      "removed_hits": 57,
+      "recall_delta": 0.0018509468121200915,
+      "recall_delta_ci95_by_user": [
+        0.0008219309156831871,
+        0.002830228955440076
+      ],
+      "baseline_candidate_union_hits": 6425,
+      "extra_clicks_outside_both_baseline_routes": 3423,
+      "mrr_at_10": [
+        0.01069447122078701,
+        0.010842276631750315
+      ],
+      "by_reading_history": {
+        "with_history": {
+          "requests": 11050,
+          "baseline_recall_at_100": 0.058569251715364756,
+          "recall_at_100": 0.06027987894922063,
+          "baseline_hits": 1832,
+          "hits": 1945,
+          "recall_delta": 0.0017106272338558578,
+          "recall_delta_ci95_by_user": [
+            0.000715309069852435,
+            0.0026947791580887183
+          ]
+        },
+        "without_history": {
+          "requests": 65,
+          "baseline_recall_at_100": 0.0,
+          "recall_at_100": 0.02570527511703982,
+          "baseline_hits": 0,
+          "hits": 11,
+          "recall_delta": 0.02570527511703982,
+          "recall_delta_ci95_by_user": [
+            0.007851413292589763,
+            0.04994020685197155
+          ]
+        }
+      },
+      "time_block_audit": {
+        "minutes_per_block": 30,
+        "blocks": 9,
+        "recall_delta_ci95": [
+          0.0003883380150127239,
+          0.002728653457107755
+        ],
+        "leave_one_block_out_recall_delta_bounds": [
+          0.0013848027614745274,
+          0.0023025957345236808
+        ]
+      }
+    },
+    "later_replay": {
+      "scope": "outside_incumbent_candidate_pool",
+      "requests": 12516,
+      "recorded_clicks": 44079,
+      "baseline_recall_at_100": 0.01815415686704611,
+      "recall_at_100": 0.018922880703190707,
+      "baseline_hits": 628,
+      "hits": 666,
+      "added_hits": 56,
+      "removed_hits": 18,
+      "recall_delta": 0.0007687238361445963,
+      "recall_delta_ci95_by_user": [
+        0.00023217215385091554,
+        0.0013081229248258493
+      ],
+      "baseline_candidate_union_hits": 2687,
+      "extra_clicks_outside_both_baseline_routes": 2032,
+      "mrr_at_10": [
+        0.00395287682559974,
+        0.003962864041962795
+      ],
+      "by_reading_history": {
+        "with_history": {
+          "requests": 11827,
+          "baseline_recall_at_100": 0.01921175508141956,
+          "recall_at_100": 0.019734567234928422,
+          "baseline_hits": 628,
+          "hits": 651,
+          "recall_delta": 0.0005228121535088645,
+          "recall_delta_ci95_by_user": [
+            3.876911783090426e-05,
+            0.0010400713382244275
+          ]
+        },
+        "without_history": {
+          "requests": 689,
+          "baseline_recall_at_100": 0.0,
+          "recall_at_100": 0.004989910295553597,
+          "baseline_hits": 0,
+          "hits": 15,
+          "recall_delta": 0.004989910295553597,
+          "recall_delta_ci95_by_user": [
+            0.0019217662284099768,
+            0.009055993941467598
+          ]
+        }
+      },
+      "time_block_audit": {
+        "minutes_per_block": 30,
+        "blocks": 10,
+        "recall_delta_ci95": [
+          0.00035499781830722305,
+          0.000979894741149183
+        ],
+        "leave_one_block_out_recall_delta_bounds": [
+          0.0007024051236630811,
+          0.0008832265899871964
+        ]
+      }
+    }
+  },
+  "ablations": {
+    "activity_tail_without_rolling_recommendation_logs": {
+      "official_test": {
+        "requests": 11115,
+        "baseline_recall_at_100": 0.05822674147141526,
+        "recall_at_100": 0.05724830855886657,
+        "baseline_hits": 1832,
+        "hits": 1830,
+        "added_hits": 55,
+        "removed_hits": 57,
+        "recall_delta": -0.0009784329125486814,
+        "recall_delta_ci95_by_user": [
+          -0.0017081699255652712,
+          -0.0003130139333941445
+        ]
+      },
+      "later_replay": {
+        "requests": 12516,
+        "baseline_recall_at_100": 0.01815415686704611,
+        "recall_at_100": 0.018172280758869872,
+        "baseline_hits": 628,
+        "hits": 637,
+        "added_hits": 27,
+        "removed_hits": 18,
+        "recall_delta": 1.8123891823760307e-05,
+        "recall_delta_ci95_by_user": [
+          -0.0003946596958639264,
+          0.0004087649357938175
+        ]
+      }
+    },
+    "joint_lambdamart": {
+      "official_test": {
+        "requests": 11115,
+        "baseline_recall_at_100": 0.05822674147141526,
+        "recall_at_100": 0.05816608088443888,
+        "baseline_hits": 1832,
+        "hits": 1829,
+        "added_hits": 0,
+        "removed_hits": 3,
+        "recall_delta": -6.066058697637646e-05,
+        "recall_delta_ci95_by_user": [
+          -0.00013972344396650176,
+          0.0
+        ]
+      },
+      "later_replay": {
+        "requests": 12516,
+        "baseline_recall_at_100": 0.01815415686704611,
+        "recall_at_100": 0.018296217764140567,
+        "baseline_hits": 628,
+        "hits": 638,
+        "added_hits": 10,
+        "removed_hits": 0,
+        "recall_delta": 0.00014206089709445412,
+        "recall_delta_ci95_by_user": [
+          5.100567529176355e-05,
+          0.00025108885362140404
+        ]
+      }
+    },
+    "activity_weight_inside_original_pool": {
+      "official_test": {
+        "requests": 11115,
+        "baseline_recall_at_100": 0.05822674147141526,
+        "recall_at_100": 0.05773671185396182,
+        "baseline_hits": 1832,
+        "hits": 1826,
+        "added_hits": 15,
+        "removed_hits": 21,
+        "recall_delta": -0.0004900296174534402,
+        "recall_delta_ci95_by_user": [
+          -0.0009457490395414614,
+          -7.376305799767043e-05
+        ]
+      },
+      "later_replay": {
+        "requests": 12516,
+        "baseline_recall_at_100": 0.01815415686704611,
+        "recall_at_100": 0.0181317252620402,
+        "baseline_hits": 628,
+        "hits": 625,
+        "added_hits": 4,
+        "removed_hits": 7,
+        "recall_delta": -2.243160500590991e-05,
+        "recall_delta_ci95_by_user": [
+          -0.00027431355707138635,
+          0.0002486600080489489
+        ]
+      }
+    },
+    "fixed_separate_log_source_users": {
+      "official_test_subset": {
+        "requests": 6680,
+        "baseline_recall_at_100": 0.05574565203207084,
+        "recall_at_100": 0.057117687923337816,
+        "baseline_hits": 1047,
+        "hits": 1125,
+        "added_hits": 143,
+        "removed_hits": 65,
+        "recall_delta": 0.0013720358912669725,
+        "recall_delta_ci95_by_user": [
+          -0.00011046725744996988,
+          0.0028289127286993125
+        ]
+      },
+      "later_replay_subset": {
+        "requests": 7408,
+        "baseline_recall_at_100": 0.01802776965123286,
+        "recall_at_100": 0.01910656689482705,
+        "baseline_hits": 389,
+        "hits": 415,
+        "added_hits": 48,
+        "removed_hits": 22,
+        "recall_delta": 0.0010787972435941915,
+        "recall_delta_ci95_by_user": [
+          0.00019235910192039082,
+          0.0019934781615909302
+        ]
+      }
+    },
+    "history_title_query": {
+      "early_selection": {
+        "requests": 4246,
+        "baseline_recall_at_100": 0.057636065642490325,
+        "recall_at_100": 0.05702057038645103,
+        "baseline_hits": 542,
+        "hits": 539,
+        "added_hits": 14,
+        "removed_hits": 17,
+        "recall_delta": -0.0006154952560392975,
+        "recall_delta_ci95_by_user": [
+          -0.002069287294847472,
+          0.000745508269520999
+        ]
+      }
+    }
+  }
+}
