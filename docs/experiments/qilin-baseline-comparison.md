@@ -19,6 +19,14 @@
 
 [`rank_rolling_candidates`](../../src/backend/qilin_rolling_admission.py) 提供独立的准入函数。传入原榜、按 ID 升序的候选、各候选的原榜倒数名次和 LightGBM 分数，可复算最终排序。原榜前十保留原顺序，输出总数和原榜相同。同分按候选 ID 排序。公开及较晚两组共 23,631 条请求的完整候选顺序均与冻结方案逐条一致。[回放清单](benchmarks/qilin-next-round.json)
 
+可以从已构建的离线特征重训准入模型。输入是 NPZ，包含候选特征矩阵 `features`、点击标签 `labels`、曝光标记 `observed`、按请求排列的候选数 `groups` 和列名 `feature_names`。列顺序见复跑清单。服务器用 1,135 条冻结拟合请求、238,350 行候选特征重训，模型文件与原模型逐字节一致。[复跑清单](benchmarks/qilin-next-round.json)
+
+```bash
+PYTHONPATH=src uv run --with lightgbm==4.6.0 python -m backend.offline.train_qilin_rolling_admission \
+  --features outputs/rolling-admission/fit-features.npz \
+  --output outputs/rolling-admission/admission.lgb
+```
+
 只用真实曝光训练时，有点击和未点击候选的请求只有 410 次，学习式准入在早期验证未超过原规则。把现有热度半衰期从两小时改成半小时，完整公开集的 Recall@100 为 6.0129%，差值区间跨零。
 
 ## 官方候选上的排序

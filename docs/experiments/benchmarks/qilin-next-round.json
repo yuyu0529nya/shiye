@@ -200,6 +200,48 @@
         "result_sha256": "a2480be2f24c218a436905632c659d97f75c348ebc9c9f1f9aaa152a1fbfb94a"
       }
     },
+    "portable_training_replay": {
+      "features": {
+        "requests": 1135,
+        "candidates": 238350,
+        "recorded_clicks": 1401,
+        "recorded_exposures": 2110,
+        "source_selection_sha256": "688698df7e8d01112dafafd44e6593acd6ac31744e23272aaae1c818fc36a708",
+        "frozen_model_sha256": "34a8c0f6a15c32aade0ba3cd82233d72596b4ab8fde1cb741ed152ee4766e0ab",
+        "features_sha256": "a9d4113642f394e99f8b9d352bbd5295b0c5d78d6f36f1d56714bd2839fde5d2",
+        "training_boundary": 1732701457.0,
+        "feature_columns": [
+          "history_length",
+          "incumbent_rr",
+          "click_rr",
+          "impression_rr",
+          "personalized_click_rr",
+          "exposures_2h_decay",
+          "clicks_2h_decay",
+          "exposures_30m_decay",
+          "clicks_30m_decay",
+          "ctr_shrunk",
+          "log_minutes_since_seen",
+          "has_previous_activity",
+          "best_affinity",
+          "latest_affinity",
+          "top3_affinity",
+          "recency_affinity",
+          "rolling_incumbent_rr"
+        ]
+      },
+      "training": {
+        "model_sha256": "34a8c0f6a15c32aade0ba3cd82233d72596b4ab8fde1cb741ed152ee4766e0ab",
+        "lightgbm": "4.6.0",
+        "requests": 1135,
+        "candidates": 238350,
+        "recorded_clicks": 1401,
+        "recorded_exposures": 2110,
+        "weights_unknown": 1.0
+      },
+      "model_byte_identical": true,
+      "program_sha256": "1b340a501c1802ce2a56bfb0d2e72f2b36b50dd0c497b792c7084e75248dc3a2"
+    },
     "portable_policy_replay": {
       "public": {
         "all": {
