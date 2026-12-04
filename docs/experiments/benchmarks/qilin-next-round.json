@@ -421,6 +421,47 @@
         "ingestion_lag_seconds": 60,
         "all_observations_before_request": true
       }
+    },
+    "frozen_checkpoint_replay": {
+      "dcn": {
+        "requests": 6192,
+        "candidates": 128190,
+        "byte_identical": true,
+        "prefix_mrr10": 0.5502043650793644,
+        "full_mrr10": 0.5499141877896749,
+        "category_hash_seed": "0",
+        "checkpoint_sha256": "0829f36d3c78cf39c92b3c7d600d8e9a348a45aa4908f41f33954073c224428f",
+        "scores_sha256": "64dba1ea14ae4f572a1a8284c1f9b9e153f139083f3d6f290067d65fb8cb7719",
+        "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94",
+        "candidate_file_sha256": "89dd99821e365341860d69f77bab36eeb8d8b692194e082e40a9ea6ea39ff243",
+        "qrels_sha256": "2f59c0373c516bf3cf4dda9791f054f679bdd17e6914e6be05c1125c97a593f5"
+      },
+      "dcn-static": {
+        "requests": 6192,
+        "candidates": 128190,
+        "byte_identical": true,
+        "prefix_mrr10": 0.49338730158730065,
+        "full_mrr10": 0.5085857071079969,
+        "category_hash_seed": "0",
+        "checkpoint_sha256": "c6bc94f4e0d257f1db2bce28ee258e66a46395a437c677453bac3423c0871959",
+        "scores_sha256": "273e728c72649eefba5aad8681928beac223c6b906d5016b350a015b5880b1d6",
+        "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94",
+        "candidate_file_sha256": "89dd99821e365341860d69f77bab36eeb8d8b692194e082e40a9ea6ea39ff243",
+        "qrels_sha256": "2f59c0373c516bf3cf4dda9791f054f679bdd17e6914e6be05c1125c97a593f5"
+      },
+      "dcn-rolling": {
+        "requests": 6192,
+        "candidates": 128190,
+        "byte_identical": true,
+        "prefix_mrr10": 0.4999146825396812,
+        "full_mrr10": 0.5151874154054416,
+        "category_hash_seed": "0",
+        "checkpoint_sha256": "9938ed6b2f1198b0dea4744455c87cb05a12718f2019fa498d3888e1803f98dc",
+        "scores_sha256": "d2cdb44824475e494c551bffc5f94896bb85ea3bf5d3b44996847b950dddaa31",
+        "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94",
+        "candidate_file_sha256": "89dd99821e365341860d69f77bab36eeb8d8b692194e082e40a9ea6ea39ff243",
+        "qrels_sha256": "2f59c0373c516bf3cf4dda9791f054f679bdd17e6914e6be05c1125c97a593f5"
+      }
     }
   },
   "recommendation_fixed_candidates": {
