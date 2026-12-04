@@ -56,7 +56,7 @@ PYTHONHASHSEED=0 PYTHONPATH=src uv run --with torch-optimizer==0.3.0 \
 
 默认训练八轮，在更早的开发集选检查点，再对公开候选打分。`--metadata static` 移除聚合统计和用户快照，`--metadata rolling` 使用过去日志重建特征。回放时可传入同次实验的 `--checkpoint` 和 `--embedding-cache`，复用训练后的权重与文本向量。
 
-新版入口逐条复现了三组冻结分数。用原来冻结的 BERT 向量重新初始化并训练一轮 DCN，训练损失和 5,332 条开发请求的全部指标均与原实验一致，MRR@10 为 **0.50338**。从公开笔记重算的 96 份 BERT 向量也逐元素一致。[复跑清单](benchmarks/qilin-next-round.json)
+新版入口逐条复现了三组冻结分数。`snapshot` 版还做了一次完整重训，从公开 Parquet 重新编码 **37,440 条查询和 657,950 篇笔记**，再用 30,076 条请求训练八轮。文本向量和最终预测文件均与原实验逐字节一致，八轮的训练损失与开发集指标也一致。完整公开集的 MRR@10 为 **0.54991**，前 1,000 条为 **0.55020**。[复跑清单](benchmarks/qilin-next-round.json)
 
 ### 中文 BERT 推荐排序
 

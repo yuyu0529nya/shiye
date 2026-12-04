@@ -665,6 +665,79 @@
         "train_qilin_search_dcn.py": "6533754bc34b19fa53ae43efd11272fe732538fd99d6e9ad297402e16dec733a",
         "training/qilin_dcn.py": "30d6649772911fe63485f0b92f66bc53e92d8829ce083a94cc9f45f63eba36ba",
         "training/qilin_dcn_activity.py": "e937b5701dacf764ebfa630ef8da97193bc3de0738e7030665c381bfe1b3310a"
+      },
+      "fresh_snapshot_retraining": {
+        "retraining": {
+          "cohort": {
+            "fit": 30076,
+            "dev": 5332,
+            "public": 6192,
+            "train_last": 1732728661.0,
+            "dev_first": 1732728663.0,
+            "public_first": 1732735658.0
+          },
+          "epochs": 8,
+          "encoded_from_fixed_bert": true,
+          "all_epochs_identical": true,
+          "before": {
+            "MRR@10": 0.5499141877896749,
+            "MAP@10": 0.422088237193384,
+            "Recall@10": 0.7215469191603215,
+            "Precision@10": 0.22283591731266006,
+            "MRR@100": 0.5541133734106667,
+            "MAP@100": 0.4795806047601233,
+            "Recall@100": 0.9975621564379051,
+            "Precision@100": 0.04375645994832031
+          },
+          "after": {
+            "MRR@10": 0.5499141877896749,
+            "MAP@10": 0.422088237193384,
+            "Recall@10": 0.7215469191603215,
+            "Precision@10": 0.22283591731266006,
+            "MRR@100": 0.5541133734106667,
+            "MAP@100": 0.4795806047601233,
+            "Recall@100": 0.9975621564379051,
+            "Precision@100": 0.04375645994832031
+          },
+          "score_sha256_before": "64dba1ea14ae4f572a1a8284c1f9b9e153f139083f3d6f290067d65fb8cb7719",
+          "score_sha256_after": "64dba1ea14ae4f572a1a8284c1f9b9e153f139083f3d6f290067d65fb8cb7719",
+          "raw_scores_identical": true,
+          "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94"
+        },
+        "embeddings": {
+          "reference_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94",
+          "rerun_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94",
+          "bytes_equal": true,
+          "queries": {
+            "rows": 37440,
+            "dimensions": 768,
+            "changed_rows": 0,
+            "max_abs_delta": 0.0
+          },
+          "notes": {
+            "rows": 657950,
+            "dimensions": 768,
+            "changed_rows": 0,
+            "max_abs_delta": 0.0
+          }
+        },
+        "score_audit": {
+          "scene": "search",
+          "start": 0,
+          "stop": 6192,
+          "requests": 6192,
+          "candidates": 128190,
+          "metrics": {
+            "MRR@10": 0.5499141877896749,
+            "MAP@10": 0.422088237193384,
+            "Recall@10": 0.7215469191603215,
+            "Precision@10": 0.22283591731266006,
+            "MRR@100": 0.5541133734106667,
+            "MAP@100": 0.4795806047601233,
+            "Recall@100": 0.9975621564379051,
+            "Precision@100": 0.04375645994832031
+          }
+        }
       }
     }
   },
