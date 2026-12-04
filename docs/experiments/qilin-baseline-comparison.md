@@ -86,3 +86,23 @@ PYTHONPATH=src uv run --with torch-optimizer==0.3.0 \
 | 两轮 · 复跑 / 原实验 | 0.61852 / 0.62162 | 0.61283 / 0.61451 |
 
 [机器可读的回放与复核汇总](benchmarks/qilin-next-round.json)
+
+### 回放 Qwen2-VL-7B 推荐排序
+
+准备 Qilin 的 `notes`、`recommendation_test`、点击标注和解压后的 `image/` 目录。模型采用固定版本的 Qwen2-VL-7B-Instruct。`--checkpoint` 指向训练输出的目录，其中包含 `adapter_config.json`、`adapter_model.safetensors` 和 `classifier.pt`。[基础模型版本](https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct/tree/eed13092ef92e448dd6875b2a00151bd3f7db0ac) · [数据与图片下载](../../README.md#数据集与下载)
+
+```bash
+hf download Qwen/Qwen2-VL-7B-Instruct \
+  --revision eed13092ef92e448dd6875b2a00151bd3f7db0ac \
+  --local-dir models/Qwen2-VL-7B-Instruct
+
+PYTHONPATH=src uv run --with peft==0.18.0 --with bitsandbytes==0.47.0 \
+  --with transformers==4.57.6 python -m backend.offline.evaluate_qilin_rec_vlm \
+  --data-dir datasets --qrels-dir qrels --image-dir image \
+  --base-dir models/Qwen2-VL-7B-Instruct --checkpoint outputs/qilin-rec-vlm/checkpoint \
+  --output outputs/qilin-rec-vlm/history --mode history
+```
+
+默认回放公开集的前 1,000 次请求。每次请求的候选一起补齐，再按每批最多 20 篇前向计算。分数相同时保留候选原顺序。`--mode candidate` 只看候选封面，`--mode text` 只看文字。标题、正文、图片路径来自公开笔记表，单独存放图片路径时可用 `--cover-paths` 提供带 `note_idx` 和 `image_path` 的 Parquet。评测输出记录逐候选分数、评分口径和输入摘要。[Qilin 官方评测器](https://github.com/RED-Search/Qilin/blob/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/baselines/src/evaluator.py)
+
+在 NVIDIA L40S 上用第 500 步适配器回放了 64 条较早开发请求。1,036 个候选的分数文件与服务器实验逐字节一致。公开测试的模型由开发集选定，论文差距以正式测试结果计算。[回放环境及文件摘要](benchmarks/qilin-next-round.json)

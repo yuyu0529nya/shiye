@@ -2525,5 +2525,42 @@
         }
       }
     }
+  },
+  "portable_vlm_reproduction": {
+    "scope": "earlier_development_fixture",
+    "requests": 64,
+    "candidates": 1036,
+    "checkpoint": "step-00500",
+    "base_revision": "eed13092ef92e448dd6875b2a00151bd3f7db0ac",
+    "batching": "request",
+    "eval_batch": 20,
+    "candidate_scores_byte_identical": true,
+    "metrics": {
+      "MRR@10": 0.6093750000000001,
+      "MAP@10": 0.4890327380952382,
+      "Recall@10": 0.80500189659197,
+      "Precision@10": 0.23281249999999992,
+      "MRR@100": 0.6108762254901963,
+      "MAP@100": 0.5328207065096873,
+      "Recall@100": 1,
+      "Precision@100": 0.042187499999999954
+    },
+    "score_sha256": "042558a8128d246eea9f7639df1e98e7388764c2c8f2330a6d7a42cb297874b1",
+    "fixture_shard_sha256": "c9602846bf229fc05fa9b35a8e2e0d77bd353c69a84e6570efe3de8954b31f16",
+    "fixture_qrels_sha256": "cdd0ce5e38469af2a06e48c5299fbfd5e58071ea949bdcad0073c6a38178c0e4",
+    "checkpoint_sha256": {
+      "adapter_config.json": "5de54006e7072d81d2140d4956bbcd83faf3f501cb976ac9256edc20f774c8ac",
+      "adapter_model.safetensors": "b61f4f98076c841150cc5f33d400588f0988bfff9117feb85cce156684691791",
+      "classifier.pt": "170617a7d85a5de53f04718719137c04c362736ba410ba92fb41eb0a426d8f96"
+    },
+    "runtime": {
+      "gpu": "NVIDIA L40S",
+      "torch": "2.7.1+cu126",
+      "transformers": "4.57.6",
+      "peft": "0.18.0",
+      "bitsandbytes": "0.47.0",
+      "duckdb": "1.4.4",
+      "pillow": "11.3.0"
+    }
   }
 }
