@@ -97,6 +97,12 @@ PYTHONHASHSEED=0 PYTHONPATH=src uv run --with torch-optimizer==0.3.0 \
 
 开发集选中纯 BERT，三种融合相对 BERT 的 95% 配对区间均跨零。冻结该决定后回放前 1,000 条官方请求，MRR@10 仍为 **0.62162**。
 
+### 第 2,000 步续训对照
+
+累计用 16,000 条更早的请求拟合，由 192 条开发请求选出第 2,000 步权重。正式评测沿用前 1,000 条请求和 18,437 个候选，每次请求独立分批。历史封面的 MRR@10 从 0.59535 升至 **0.62677**，95% 用户配对区间为 [+0.00934, +0.05255]，与论文参考 0.6394 相差 0.01263。172 条请求的首位换成点击笔记，130 条请求的首位失去点击笔记。[固定候选与独立复算](benchmarks/qilin-next-round.json)
+
+与两轮中文 BERT 等权融合得到 **0.63044**，相对同场 BERT 的提升为 0.00882，95% 配对区间 [−0.00715, +0.02577]。这组融合作为离线对照保留，BERT 继续作为部署候选。
+
 ### 少打分一些候选
 
 在同一批 308 次开发请求选评分预算。两版 BERT 都选出了同一个规则。先用已有 BGE 排序，再给前十内的候选做 BERT 打分，最后以 BERT 60%、BGE 40% 融合这部分的名次。只计算 BGE 和 BERT 两路分数。
@@ -170,3 +176,20 @@ PYTHONPATH=src uv run --with peft==0.18.0 --with bitsandbytes==0.47.0 \
 默认回放公开集的前 1,000 次请求。每次请求的候选一起补齐，再按每批最多 20 篇前向计算。分数相同时保留候选原顺序。`--mode candidate` 只看候选封面，`--mode text` 只看文字。标题、正文、图片路径来自公开笔记表，单独存放图片路径时可用 `--cover-paths` 提供带 `note_idx` 和 `image_path` 的 Parquet。评测输出记录逐候选分数、评分口径和输入摘要。[Qilin 官方评测器](https://github.com/RED-Search/Qilin/blob/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/baselines/src/evaluator.py)
 
 在 NVIDIA L40S 上用第 500 步适配器回放了 64 条较早开发请求。1,036 个候选的分数文件与服务器实验逐字节一致。公开测试的模型由开发集选定，论文差距以正式测试结果计算。[回放环境及文件摘要](benchmarks/qilin-next-round.json)
+
+### 训练推荐 VLM 适配器
+
+在回放所需文件的基础上准备 `recommendation_train`。训练按时间划分拟合集和开发集，每步取 8 条请求，每条抽取一篇点击笔记和一篇曝光未点笔记。4 位量化的 Qwen2-VL 主模型配合秩为 16 的 LoRA 和一个分类头。后续回放用开发集选出的 `step-*` 目录。[Qilin 发布的训练配置](https://github.com/RED-Search/Qilin/blob/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/baselines/config/recommendation_vlm7B_config.yaml)
+
+```bash
+PYTHONPATH=src uv run --with peft==0.18.0 --with bitsandbytes==0.47.0 \
+  --with transformers==4.57.6 --with torch-optimizer==0.3.0 \
+  python -m backend.offline.train_qilin_rec_vlm \
+  --data-dir datasets --qrels-dir qrels --image-dir image \
+  --base-dir models/Qwen2-VL-7B-Instruct --revision eed13092ef92e448dd6875b2a00151bd3f7db0ac \
+  --steps 1200 --output outputs/qilin-rec-vlm
+```
+
+加 `--prepare` 可先核对输入和时间切分。已有检查点时，在原输出目录运行同一命令可从最近检查点续训。输入清单会记录 Parquet、模型配置和验证分批方式。要继续到完整拟合预算，使用 `--steps 7381 --extend-budget`。在同一依赖环境下可用 `torchrun --standalone --nproc-per-node=2 -m backend.offline.train_qilin_rec_vlm` 双卡训练，并传入相同训练参数。
+
+在单张 L40S 上用 16 条拟合请求跑了两步，模型权重张量与服务器原训练入口逐项一致，16 条开发请求的 8 项指标也一致。另用 24 条拟合请求对比连续训练三步和从第 2 步接续，两次运行的权重、优化器状态、随机数状态和开发集指标一致。双卡另跑相同的两步，原训练入口和公开入口的权重、优化器状态、每张卡的随机数状态和开发集指标逐项一致。[核验记录和程序摘要](benchmarks/qilin-next-round.json)

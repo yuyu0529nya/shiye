@@ -17,7 +17,7 @@ from threading import local
 
 import duckdb
 import torch
-from peft import PeftModel
+from peft import LoraConfig, PeftModel, get_peft_model
 from PIL import Image
 from torch import nn
 from transformers import AutoProcessor, BitsAndBytesConfig, Qwen2VLForConditionalGeneration
@@ -87,13 +87,13 @@ def collage(images):
     return canvas.resize((1024, 1024))
 
 
-def collator(base_dir, mode, texts, covers):
+def collator(base_dir, mode, texts, covers, *, training=False, record_batches=False):
     worker = local()
 
     class RequestEncoder:
         def __init__(self):
             self.processor = AutoProcessor.from_pretrained(
-                base_dir, local_files_only=True, max_pixels=10 * 28 * 28, use_fast=False,
+                base_dir, local_files_only=True, max_pixels=(100 if training else 10) * 28 * 28, use_fast=False,
             )
             self.processor.tokenizer.padding_side = "right"
             self.blank = Image.new("RGB", (1024, 1024), "white")
@@ -112,10 +112,9 @@ def collator(base_dir, mode, texts, covers):
         def history(self, recent):
             return collage([self.cover(note) for note in recent]) if recent else self.blank
 
-        def encode(self, request):
-            query, recent, candidates, _ = request
+        def encode(self, records):
             prompts, images = [], []
-            for note in candidates:
+            for query, recent, note in records:
                 prompt = (
                     f"用户的问题是：{query or ''}\n笔记内容是：{texts[note]}\n"
                     "请你判断笔记是否相关，如果图片不是空白，则也考虑图片内容。"
@@ -124,7 +123,8 @@ def collator(base_dir, mode, texts, covers):
                 if mode != "text":
                     content.insert(0, {"type": "image"})
                     cover = self.cover(note)
-                    images.append(collage([self.history(recent), cover]) if mode == "history" else cover)
+                    history = tuple((recent or ())[:MAX_RECENT_COVERS])
+                    images.append(collage([self.history(history), cover]) if mode == "history" else cover)
                 prompts.append(self.processor.apply_chat_template(
                     [{"role": "user", "content": content}], add_generation_prompt=True,
                 ))
@@ -134,13 +134,16 @@ def collator(base_dir, mode, texts, covers):
     def encode(request):
         if not hasattr(worker, "encoder"):
             worker.encoder = RequestEncoder()
-        return worker.encoder.encode(request)
+        if record_batches:
+            return worker.encoder.encode(request)
+        query, recent, candidates, _ = request
+        return worker.encoder.encode((query, recent, note) for note in candidates)
 
     return encode
 
 
 class VisionReranker(nn.Module):
-    def __init__(self, base_dir, checkpoint):
+    def __init__(self, base_dir, checkpoint=None, *, training=False):
         super().__init__()
         base = Qwen2VLForConditionalGeneration.from_pretrained(
             base_dir, local_files_only=True, device_map={"": torch.cuda.current_device()},
@@ -149,9 +152,28 @@ class VisionReranker(nn.Module):
                                                   bnb_4bit_compute_dtype=torch.bfloat16),
         )
         base.config.use_cache = False
-        self.adapter = PeftModel.from_pretrained(base, checkpoint)
+        for parameter in base.parameters():
+            parameter.requires_grad_(False)
+        if training:
+            base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            base.enable_input_require_grads()
+        if checkpoint is not None:
+            self.adapter = PeftModel.from_pretrained(base, checkpoint, is_trainable=training)
+        elif training:
+            self.adapter = get_peft_model(base, LoraConfig(
+                r=16, lora_alpha=32, lora_dropout=.1, bias="none", task_type="CAUSAL_LM",
+                target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+            ))
+        else:
+            raise ValueError("Evaluation requires a saved adapter and classifier")
         self.classifier = nn.Linear(base.config.text_config.hidden_size, 1).cuda()
-        self.classifier.load_state_dict(torch.load(checkpoint / "classifier.pt", map_location="cuda", weights_only=True))
+        if checkpoint is not None:
+            self.classifier.load_state_dict(torch.load(checkpoint / "classifier.pt", map_location="cuda", weights_only=True))
+
+    def save(self, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.adapter.save_pretrained(folder)
+        torch.save(self.classifier.state_dict(), folder / "classifier.pt")
 
     def forward(self, inputs):
         hidden = self.adapter.get_base_model().model(**inputs, use_cache=False).last_hidden_state
