@@ -602,6 +602,70 @@
         "candidate_file_sha256": "89dd99821e365341860d69f77bab36eeb8d8b692194e082e40a9ea6ea39ff243",
         "qrels_sha256": "2f59c0373c516bf3cf4dda9791f054f679bdd17e6914e6be05c1125c97a593f5"
       }
+    },
+    "portable_training_and_replay": {
+      "replays": {
+        "snapshot": {
+          "requests": 6192,
+          "candidate_scores": 128190,
+          "raw_scores_identical": true,
+          "full_mrr10": 0.5499141877896749,
+          "prefix_mrr10": 0.5502043650793644,
+          "scores_sha256": "64dba1ea14ae4f572a1a8284c1f9b9e153f139083f3d6f290067d65fb8cb7719",
+          "weight_sha256": "0829f36d3c78cf39c92b3c7d600d8e9a348a45aa4908f41f33954073c224428f",
+          "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94"
+        },
+        "static": {
+          "requests": 6192,
+          "candidate_scores": 128190,
+          "raw_scores_identical": true,
+          "full_mrr10": 0.5085857071079969,
+          "prefix_mrr10": 0.49338730158730065,
+          "scores_sha256": "273e728c72649eefba5aad8681928beac223c6b906d5016b350a015b5880b1d6",
+          "weight_sha256": "c6bc94f4e0d257f1db2bce28ee258e66a46395a437c677453bac3423c0871959",
+          "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94"
+        },
+        "rolling": {
+          "requests": 6192,
+          "candidate_scores": 128190,
+          "raw_scores_identical": true,
+          "full_mrr10": 0.5151874154054416,
+          "prefix_mrr10": 0.4999146825396812,
+          "scores_sha256": "d2cdb44824475e494c551bffc5f94896bb85ea3bf5d3b44996847b950dddaa31",
+          "weight_sha256": "9938ed6b2f1198b0dea4744455c87cb05a12718f2019fa498d3888e1803f98dc",
+          "embedding_cache_sha256": "313ca061cbe24e780a754262522a048c13e8ece49fb18e21055f70c1e38b8f94"
+        }
+      },
+      "encoder_check": {
+        "notes": 96,
+        "dimension": 768,
+        "vectors_equal": true,
+        "formatted_source_ast_equal": true,
+        "vector_sha256": "594b29229fa126ff1730188cd7eed2a4c1ba8e13e46486e9283f89adfdf9c3d1"
+      },
+      "retrain_one_epoch": {
+        "frozen_bert_vectors": true,
+        "training_requests": 30076,
+        "development_requests": 5332,
+        "metrics_and_loss_match": true,
+        "first_epoch": {
+          "epoch": 1,
+          "loss": 0.7292642284043228,
+          "MRR@10": 0.5033808303266304,
+          "MAP@10": 0.4010839967585906,
+          "Recall@10": 0.7437359100750351,
+          "Precision@10": 0.2001125281320381,
+          "MRR@100": 0.5082816555179325,
+          "MAP@100": 0.44925991204510796,
+          "Recall@100": 0.997965749194619,
+          "Precision@100": 0.03580645161290354
+        }
+      },
+      "source_sha256": {
+        "train_qilin_search_dcn.py": "6533754bc34b19fa53ae43efd11272fe732538fd99d6e9ad297402e16dec733a",
+        "training/qilin_dcn.py": "30d6649772911fe63485f0b92f66bc53e92d8829ce083a94cc9f45f63eba36ba",
+        "training/qilin_dcn_activity.py": "e937b5701dacf764ebfa630ef8da97193bc3de0738e7030665c381bfe1b3310a"
+      }
     }
   },
   "recommendation_fixed_candidates": {

@@ -43,6 +43,23 @@ MRR@10 衡量首个点击结果在前十出现的位置。拾页的同场实验�
 
 上述三组均用冻结的 DCN 权重和 BERT 向量在 L40S 上重新计算。每组覆盖全部 6,192 次请求和 128,190 个候选，每组的预测分数文件与原实验逐字节一致。[搜索权重、数据与分数摘要](benchmarks/qilin-next-round.json)
 
+### 重训或回放搜索 DCN
+
+下载 `notes`、`user_feat`、`search_train`、`search_test` 和官方搜索点击标注。滚动特征还会读取 `recommendation_train`，按请求时间重建之前的点击和曝光。文本向量使用固定版本的中文 BERT。[Qilin 数据版本](https://huggingface.co/datasets/THUIR/Qilin/tree/2d79000cef450b99f6423357ce86e5c132d32dd5) · [搜索点击标注](https://raw.githubusercontent.com/RED-Search/Qilin/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/datasets/search.test.qrels.csv)
+
+```bash
+PYTHONHASHSEED=0 PYTHONPATH=src uv run --with torch-optimizer==0.3.0 \
+  python -m backend.offline.train_qilin_search_dcn \
+  --data-dir datasets --qrels-dir qrels --encoder-dir models/bert-base-chinese \
+  --metadata snapshot --output outputs/qilin-search-dcn
+```
+
+默认训练八轮，在更早的开发集选检查点，再对公开候选打分。`--metadata static` 移除聚合统计和用户快照，`--metadata rolling` 使用过去日志重建特征。回放时可传入同次实验的 `--checkpoint` 和 `--embedding-cache`，复用训练后的权重与文本向量。
+
+新版入口逐条复现了三组冻结分数。用原来冻结的 BERT 向量重新初始化并训练一轮 DCN，训练损失和 5,332 条开发请求的全部指标均与原实验一致，MRR@10 为 **0.50338**。从公开笔记重算的 96 份 BERT 向量也逐元素一致。[复跑清单](benchmarks/qilin-next-round.json)
+
+### 中文 BERT 推荐排序
+
 **推荐中文 BERT。** 输入 Qilin 提供的推荐请求文本与候选笔记的标题和正文，用更早的 59,048 次请求重训。另在训练之后的 308 次独立开发请求中选定了 60% BERT、40% 拾页的名次融合。较晚集上纯 BERT 的提升为 **+0.02177**，95% 区间 [+0.01555, +0.02797]。完整公开集上纯 BERT 和融合的区间均跨零。
 
 **继续训练。** 在同一批早期请求上增加一轮训练，重新抽取每条请求的点击和曝光负例，用早于公开测试的开发请求选模型。完整公开集 MRR@10 从 0.60388 升到 **0.61451**，95% 配对区间 [+0.00497, +0.01634]。较晚集从 0.58967 升到 **0.61488**，区间 [+0.01917, +0.03170]。同一模型的官方文件前 1,000 条得到 0.62162，一轮模型在这段的分数为 0.62221。两套完整测试均单独报告。
