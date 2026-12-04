@@ -60,4 +60,29 @@ MRR@10 衡量首个点击结果在前十出现的位置。同一行使用相同�
 
 随后用每次只打分一个请求的方式回放两套完整数据。前十方案在公开集得到 **0.61253**，配对区间为 [+0.00338, +0.01382]，较晚集得到 **0.61038**，区间为 [+0.01563, +0.02547]。两项与跨请求批量打分的结果相差均小于 0.00010。
 
+### 复跑两轮中文 BERT
+
+准备支持 bfloat16 的 CUDA GPU。将 Qilin 的 `notes`、`recommendation_train` 和 `recommendation_test` 下载到 `datasets`，保留数据集的子目录。将官方推荐标注保存为 `qrels/recommendation.test.qrels.csv`。模型使用下面固定版本的中文 BERT。[Qilin 数据](https://huggingface.co/datasets/THUIR/Qilin/tree/2d79000cef450b99f6423357ce86e5c132d32dd5) · [推荐点击标注](https://raw.githubusercontent.com/RED-Search/Qilin/299c02667e1dc98dd8e62aa5e13a8e04a9d0363b/datasets/recommendation.test.qrels.csv)
+
+```bash
+hf download google-bert/bert-base-chinese \
+  --revision 8f23c25b06e129b6c986331a13d8d025a92cf0ea \
+  --include config.json model.safetensors tokenizer.json tokenizer_config.json vocab.txt \
+  --local-dir models/bert-base-chinese
+
+PYTHONPATH=src uv run --with torch-optimizer==0.3.0 \
+  python -m backend.offline.train_qilin_rec_bert \
+  --data-dir datasets --qrels-dir qrels --encoder-dir models/bert-base-chinese \
+  --output outputs/qilin-rec-bert
+```
+
+程序按请求时间拆分拟合、开发和公开测试，开发集用于选检查点。两轮的训练结果分别写到 `one-round` 和 `continued`，包含权重、逐候选分数和汇总。给出 `--checkpoint outputs/qilin-rec-bert/continued/bert-cross.pt` 可以直接回放已训练的第二轮，以官方候选原顺序处理同分笔记。服务器实测使用 NVIDIA L40S、PyTorch 2.7.1+cu126、Transformers 4.57.6 和 DuckDB 1.4.4。
+
+用已冻结的第二轮权重复跑时，完整公开集的候选分数文件逐字节一致，MRR@10 为 **0.61451**。从公开数据重新训练时，一轮和两轮的完整公开集 MRR@10 分别为 **0.60738** 和 **0.61283**。下面分别列出两个评估范围的复跑分数和原实验分数。
+
+| 公开数据重训 | 前 1,000 条 MRR@10 | 完整公开集 MRR@10 |
+| :--- | ---: | ---: |
+| 一轮 · 复跑 / 原实验 | 0.62517 / 0.62221 | 0.60738 / 0.60810 |
+| 两轮 · 复跑 / 原实验 | 0.61852 / 0.62162 | 0.61283 / 0.61451 |
+
 [机器可读的回放与复核汇总](benchmarks/qilin-next-round.json)

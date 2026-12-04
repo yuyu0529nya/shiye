@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import duckdb
 import numpy as np
@@ -33,7 +34,7 @@ PAPER_MRR_MAP = {
 CUTOFFS = (10, 100)
 
 
-def load_examples(connection, data_dir, qrels_dir, scene):
+def load_examples(connection, data_dir, qrels_dir, scene, *, preserve_candidate_order=False):
     candidates, exposures = SCENES[scene]
     files = sorted((data_dir / f"{scene}_test").glob("train-*.parquet"))
     if len(files) != 1:
@@ -63,21 +64,27 @@ def load_examples(connection, data_dir, qrels_dir, scene):
         relevant = positives[qid]
         if set(relevant) != set(clicks) or not set(relevant).issubset(candidates):
             raise ValueError(f"{scene} row {qid} has misaligned labels or candidates")
-        rows.append((query, list(set(candidates)), relevant))
+        ordered = list(dict.fromkeys(candidates)) if preserve_candidate_order else list(set(candidates))
+        rows.append((query, ordered, relevant))
     return rows
 
 
-def load_texts(connection, data_dir, note_ids):
+def load_texts(connection, data_dir, note_ids, *, separator=" "):
+    if not note_ids:
+        return {}
     shards = sorted((data_dir / "notes").glob("train-*.parquet"))
-    connection.execute("CREATE TEMP TABLE wanted AS SELECT unnest(?::BIGINT[]) note_idx", [sorted(note_ids)])
-    records = connection.execute(
-        """
-        SELECT notes.note_idx, coalesce(note_title, '') || ' ' || coalesce(note_content, '')
-        FROM read_parquet(?) notes
-        SEMI JOIN wanted USING (note_idx)
-        """,
-        [[str(shard) for shard in shards]],
-    ).fetchall()
+    # Scanning a temporary relation also supports training-size sets of note IDs.
+    with TemporaryDirectory() as scratch:
+        wanted = Path(scratch) / "note-ids.csv"
+        np.savetxt(wanted, np.fromiter(note_ids, dtype=np.int64, count=len(note_ids)), fmt="%d")
+        records = connection.execute(
+            """
+            SELECT notes.note_idx, coalesce(note_title, '') || ? || coalesce(note_content, '')
+            FROM read_parquet(?) notes
+            SEMI JOIN read_csv(?, header=false, columns={'note_idx': 'BIGINT'}) wanted USING (note_idx)
+            """,
+            [separator, [str(shard) for shard in shards], str(wanted)],
+        ).fetchall()
     texts = dict(records)
     if len(records) != len(texts) or texts.keys() != note_ids:
         missing = len(note_ids.difference(texts))
