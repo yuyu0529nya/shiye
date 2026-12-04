@@ -4162,6 +4162,159 @@
       "selection_start": 1732702581.0,
       "selection_end": 1732706087.0
     },
+    "vlm_adjoining_holdout": {
+      "plan": {
+        "start": 1000,
+        "stop": 3000,
+        "cohort": {
+          "training_requests": 59048,
+          "selection_requests": 8298,
+          "last_train_end": 1732699483.0,
+          "first_public": 1732706088.0,
+          "public_parquet_sha256": "849d5cce5b2244a535568f72230cc98e4fabb23634b30c98365d8a64cdf0c5f0",
+          "qrels_sha256": "3ffc5bc91420992686836ec5b51cfe725e79652140ef4168b0bcf81433797525"
+        },
+        "fusion": "equal_rank",
+        "calibration_policy_sha256": "ed453cc89d96a9e0f0b56943952932088936a60b5ab1d56ee40364ec78fe8d31",
+        "selection_sha256": "1955109e2cab009a7be2533fead83daab9dcef214d9735656ae0db2ce2255ebc",
+        "adapter_sha256": "392583ff19e57bb965def8ed36040254051ba3fefb177ffbd5d77e90f296b506",
+        "classifier_sha256": "d3166566958ad81d958fde8bd82e0537305fb925440830968ad085cdeb338502",
+        "bert_score_sha256": "18bee7cc566b5328c0d415c39a75b0c3cb974aab68e4abdb23e8b9af62383f46"
+      },
+      "input_audit": {
+        "start": 1000,
+        "stop": 3000,
+        "requests": 2000,
+        "candidates": 30973,
+        "plan_sha256": "46e5e182bfdf9627bfe46b92aa9fa76c3ba3176b69cc6d71c4ac1cdd5a5af83e",
+        "validated": true
+      },
+      "score_run": {
+        "metrics": {
+          "MRR@10": 0.600054761904762,
+          "MAP@10": 0.48727366008440537,
+          "Recall@10": 0.8167341915190925,
+          "Precision@10": 0.23350000000000132,
+          "MRR@100": 0.6021753527482492,
+          "MAP@100": 0.5286075755570006,
+          "Recall@100": 1.0,
+          "Precision@100": 0.03744000000000024
+        },
+        "checkpoint": "step-02000",
+        "requests": 2000,
+        "selection_sha256": "1955109e2cab009a7be2533fead83daab9dcef214d9735656ae0db2ce2255ebc",
+        "score_sha256": "815c7f5da14a5156e9bd6e60577d4dec9146d0be55ed1dab07d0677ab47ef5ae",
+        "score_parts": 2,
+        "eval_batch": 20,
+        "batching": "request"
+      },
+      "independent_audit": {
+        "scene": "recommendation",
+        "start": 1000,
+        "stop": 3000,
+        "requests": 2000,
+        "candidates": 30973,
+        "metrics": {
+          "MRR@10": 0.600054761904762,
+          "MAP@10": 0.48727366008440537,
+          "Recall@10": 0.8167341915190925,
+          "Precision@10": 0.23350000000000132,
+          "MRR@100": 0.6021753527482492,
+          "MAP@100": 0.5286075755570006,
+          "Recall@100": 1.0,
+          "Precision@100": 0.03744000000000024
+        }
+      },
+      "paired": {
+        "start": 1000,
+        "stop": 3000,
+        "requests": 2000,
+        "candidates": 30973,
+        "bert": {
+          "MRR@10": 0.6150103174603185,
+          "MAP@10": 0.5011918598041079,
+          "Recall@10": 0.8243726727251357,
+          "Precision@10": 0.23710000000000128,
+          "MRR@100": 0.6168504445242877,
+          "MAP@100": 0.5418740051081504,
+          "Recall@100": 1.0,
+          "Precision@100": 0.03744000000000024
+        },
+        "plan_sha256": "46e5e182bfdf9627bfe46b92aa9fa76c3ba3176b69cc6d71c4ac1cdd5a5af83e",
+        "vision_score_sha256": "815c7f5da14a5156e9bd6e60577d4dec9146d0be55ed1dab07d0677ab47ef5ae",
+        "batching": "request",
+        "arms": {
+          "history": {
+            "metrics": {
+              "MRR@10": 0.600054761904762,
+              "MAP@10": 0.48727366008440537,
+              "Recall@10": 0.8167341915190925,
+              "Precision@10": 0.23350000000000132,
+              "MRR@100": 0.6021753527482492,
+              "MAP@100": 0.5286075755570006,
+              "Recall@100": 1.0,
+              "Precision@100": 0.03744000000000024
+            },
+            "versus_bert": {
+              "delta": -0.014955555555555555,
+              "ci95": [
+                -0.029143475882051722,
+                -0.0004132939026044743
+              ],
+              "unit": "user"
+            },
+            "clicked_rank_transitions": {
+              "top_1": {
+                "entered": 257,
+                "left": 293,
+                "before": 845,
+                "after": 809
+              },
+              "top_10": {
+                "entered": 27,
+                "left": 36,
+                "before": 1940,
+                "after": 1931
+              }
+            }
+          },
+          "equal_rank": {
+            "metrics": {
+              "MRR@10": 0.6047444444444451,
+              "MAP@10": 0.4929728239953399,
+              "Recall@10": 0.822081508689796,
+              "Precision@10": 0.23650000000000138,
+              "MRR@100": 0.6067118061811269,
+              "MAP@100": 0.5338852691942905,
+              "Recall@100": 1.0,
+              "Precision@100": 0.03744000000000024
+            },
+            "versus_bert": {
+              "delta": -0.010265873015873018,
+              "ci95": [
+                -0.02094104456079284,
+                0.0006016579586777813
+              ],
+              "unit": "user"
+            },
+            "clicked_rank_transitions": {
+              "top_1": {
+                "entered": 159,
+                "left": 192,
+                "before": 845,
+                "after": 812
+              },
+              "top_10": {
+                "entered": 15,
+                "left": 17,
+                "before": 1940,
+                "after": 1938
+              }
+            }
+          }
+        }
+      }
+    },
     "vlm_bert_calibration": {
       "audit": {
         "fit_requests": 512,
