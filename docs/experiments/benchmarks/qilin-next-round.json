@@ -3601,6 +3601,174 @@
           "checkpoint": "step-00500"
         }
       }
+    },
+    "vlm_bert_calibration": {
+      "audit": {
+        "fit_requests": 512,
+        "development_requests": 256,
+        "validation_candidates": 3568,
+        "separated_by_time": true,
+        "checkpoint_selection_rows_excluded": true,
+        "model_and_scores_sha_verified": true,
+        "base": "bert",
+        "selected": "bert",
+        "validation": {
+          "bert": {
+            "metrics": {
+              "MRR@10": 0.6005115327380952,
+              "MAP@10": 0.5114742009361612,
+              "Recall@10": 0.8367725037263996,
+              "Precision@10": 0.20312500000000058,
+              "MRR@100": 0.6040393324888961,
+              "MAP@100": 0.5460757515534937,
+              "Recall@100": 1.0,
+              "Precision@100": 0.032421874999999864
+            },
+            "vs_bert": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "unit": "user"
+            }
+          },
+          "quarter_vlm": {
+            "metrics": {
+              "MRR@10": 0.5986359126984129,
+              "MAP@10": 0.5081449550668066,
+              "Recall@10": 0.8322134652171659,
+              "Precision@10": 0.20234375000000063,
+              "MRR@100": 0.6017353598677977,
+              "MAP@100": 0.5426741304826135,
+              "Recall@100": 1.0,
+              "Precision@100": 0.032421874999999864
+            },
+            "vs_bert": {
+              "delta": -0.0018756200396825404,
+              "ci95": [
+                -0.02165991257614157,
+                0.017223128724848047
+              ],
+              "unit": "user"
+            }
+          },
+          "equal_rank": {
+            "metrics": {
+              "MRR@10": 0.5832108754960318,
+              "MAP@10": 0.48485252097800907,
+              "Recall@10": 0.8341601939898096,
+              "Precision@10": 0.2031250000000006,
+              "MRR@100": 0.5861405571733854,
+              "MAP@100": 0.5183982342080468,
+              "Recall@100": 1.0,
+              "Precision@100": 0.032421874999999864
+            },
+            "vs_bert": {
+              "delta": -0.01730065724206349,
+              "ci95": [
+                -0.052280765647103135,
+                0.018082749886918898
+              ],
+              "unit": "user"
+            }
+          },
+          "learned": {
+            "metrics": {
+              "MRR@10": 0.5958612351190479,
+              "MAP@10": 0.5065706767733134,
+              "Recall@10": 0.8409257560730112,
+              "Precision@10": 0.2035156250000006,
+              "MRR@100": 0.5976956281737642,
+              "MAP@100": 0.5387846924329467,
+              "Recall@100": 1.0,
+              "Precision@100": 0.032421874999999864
+            },
+            "vs_bert": {
+              "delta": -0.004650297619047621,
+              "ci95": [
+                -0.02729342460018608,
+                0.017132336909122622
+              ],
+              "unit": "user"
+            }
+          }
+        },
+        "official_policy_sha256": "0efbe233fff4ccde3d7cb79fb3d3f7d63c330d51fbca52b30b10212f12b3e70b"
+      },
+      "official": {
+        "requests": 1000,
+        "candidates": 18437,
+        "chosen": "bert",
+        "selected": {
+          "MRR@10": 0.6216218253968254,
+          "MAP@10": 0.4671411270156209,
+          "Recall@10": 0.7571481817855418,
+          "Precision@10": 0.29239999999999927,
+          "MRR@100": 0.6233056736893424,
+          "MAP@100": 0.5295323100844471,
+          "Recall@100": 1.0,
+          "Precision@100": 0.05382000000000023
+        },
+        "bert": {
+          "MRR@10": 0.6216218253968254,
+          "MAP@10": 0.4671411270156209,
+          "Recall@10": 0.7571481817855418,
+          "Precision@10": 0.29239999999999927,
+          "MRR@100": 0.6233056736893424,
+          "MAP@100": 0.5295323100844471,
+          "Recall@100": 1.0,
+          "Precision@100": 0.05382000000000023
+        },
+        "equal_rank": {
+          "MRR@10": 0.6241567460317468,
+          "MAP@10": 0.4628375510204074,
+          "Recall@10": 0.7523904481269339,
+          "Precision@10": 0.2871999999999991,
+          "MRR@100": 0.6259066759240604,
+          "MAP@100": 0.5282475879844594,
+          "Recall@100": 1.0,
+          "Precision@100": 0.05382000000000023
+        },
+        "versus_bert": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unit": "user"
+        },
+        "versus_equal_rank": {
+          "delta": -0.0025349206349206347,
+          "ci95": [
+            -0.02231003373100987,
+            0.016468802896745547
+          ],
+          "unit": "user"
+        },
+        "clicked_rank_transitions": {
+          "top_1": {
+            "entered": 0,
+            "left": 0,
+            "before": 427,
+            "after": 427
+          },
+          "top_10": {
+            "entered": 0,
+            "left": 0,
+            "before": 975,
+            "after": 975
+          }
+        },
+        "policy_sha256": "0efbe233fff4ccde3d7cb79fb3d3f7d63c330d51fbca52b30b10212f12b3e70b",
+        "bert_score_sha256": "18bee7cc566b5328c0d415c39a75b0c3cb974aab68e4abdb23e8b9af62383f46",
+        "vlm_score_sha256": "78fe613db9f8c275bcf59d957e2c00b521be234453ea8cfa82e4a85ae025e749"
+      },
+      "early_score_hashes": {
+        "bert_sha256": "71659f5bc553e6b93699a7d2049bf975169cc6b5dc16dc4d0a7307a28286a57e",
+        "vlm_sha256": "885ec6d17e222a0ffeb0289ee29788fc974c0a250f336088f20439425b6aa4fd"
+      },
+      "model_sha256": "c5d4ad148074e001a16c362b2d58b8ce98da67d12911eed6bfe807b170e7d851"
     }
   },
   "portable_bert_reproduction": {
