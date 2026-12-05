@@ -34,6 +34,37 @@
 
 在 `src/frontend/` 运行 `npm run dev` 启动 Vite，`npm run typecheck` 检查类型，`npm run storybook` 单独查看组件。网页从 `/login` 选择用户，`/` 提供发现页和搜索，`/detail` 展示笔记及排序名次，`/user` 展示近期行为。[前端源码](../src/frontend/src) · [页面路由](../src/frontend/src/router/routes.ts)
 
+### 推荐 A/B 测试
+
+在文本版服务上启用。浏览器首次进入推荐首页后固定分到 A 或 B，目标比例为 50/50。A 组沿用现有顺序，B 组用两轮中文 BERT 重排首屏候选的前十条。条件不足或打分服务不可用时，B 组会返回原顺序，并记录实际使用的排序。
+
+先准备文本索引、构建前端，再准备两轮 BERT 权重和对应编码器。打分进程使用支持 BF16 的 CUDA GPU。[BERT 训练命令](experiments/qilin-baseline-comparison.md#复跑两轮中文-bert)
+
+```bash
+PYTHONPATH=src uv run --with transformers==4.57.6 python -m backend.online.serve_rec_bert \
+  --encoder models/bert-base-chinese \
+  --checkpoint outputs/qilin-rec-bert/continued/bert-cross.pt --port 19884
+```
+
+在另一个终端启动网页。密钥需要与已有事件库一起保留，首次创建即可。
+
+```bash
+mkdir -p outputs/recommendation-ab
+if [ ! -s outputs/recommendation-ab/secret ]; then
+  (umask 077; uv run python -c 'from secrets import token_bytes; open("outputs/recommendation-ab/secret", "xb").write(token_bytes(32))')
+fi
+PYTHONPATH=src QILIN_AB_DIR=outputs/recommendation-ab QILIN_AB_SCORER_PORT=19884 \
+  uv run python -m backend.online.api.main \
+  --host 127.0.0.1 --port 18080 --baseline-index outputs/text-baseline.sqlite3
+```
+
+推荐卡片有至少一半进入视窗时记曝光。每次推荐中的同一篇笔记只记一次曝光和点击，先收到点击时同时补记曝光。汇总按原分组计算点击率，并列出回退到原排序的曝光量。
+
+```bash
+PYTHONPATH=src uv run python -m backend.online.recommendation_experiment \
+  outputs/recommendation-ab/events.sqlite3
+```
+
 ## 训练与部署
 
 DSSM 与 DIEN 流程分为样本构建、特征生成、模型训练、部署和 Redis 特征写入五步。`search` 和 `rec` 分别训练，可用 `--only` 选择阶段，或用 `--train` 选择训练子任务。[离线调度代码](../src/backend/offline/pipeline.py)

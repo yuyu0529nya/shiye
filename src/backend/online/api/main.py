@@ -12,23 +12,30 @@ import json
 import math
 import mimetypes
 import os
+import sqlite3
 import threading
 import time
 from copy import deepcopy
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import duckdb
-from fastapi import Body, FastAPI, HTTPException, Query
+from fastapi import Body, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from backend.online.metrics_snapshot import load_metrics_snapshot, MetricsVersionMismatch
 from backend.online.config import DEFAULT_GBDT_TOPN, DEFAULT_RECALL_RANK_CAP
+from backend.online.recommendation_experiment import COOKIE, RecommendationExperiment
 
 BASE_DIR = Path(__file__).resolve().parents[4]
 FRONTEND_DIST_DIR = BASE_DIR / "src" / "frontend" / "dist"
+
+
+class ExperimentEvent(BaseModel):
+	token: str = Field(min_length=1, max_length=1024)
+	kind: Literal["impression", "click"]
 
 
 class BehaviorDeleteItem(BaseModel):
@@ -591,6 +598,10 @@ def create_app(
 
 	app = FastAPI(title="Qilin Online API", version="0.0.1")
 	app.state.ctx = ctx
+	experiment_dir = os.getenv("QILIN_AB_DIR")
+	experiment = RecommendationExperiment(Path(experiment_dir), int(os.getenv("QILIN_AB_SCORER_PORT", "19884"))) if (
+		experiment_dir and ctx.text_baseline
+	) else None
 
 	def _resolve_tag(scene: str, explicit_tag: str | None = None) -> str:
 		return app.state.ctx.resolve_scene_tag(scene=scene, explicit_tag=explicit_tag)
@@ -716,6 +727,8 @@ def create_app(
 
 	@app.get("/api/feed")
 	def feed(
+		request: Request,
+		response: Response,
 		scene: str = Query("search"),
 		tag: str = Query(""),
 		user_idx: int = Query(...),
@@ -724,6 +737,7 @@ def create_app(
 		page_size: int = Query(20),
 		refresh_key: str = Query(""),
 		exclude_note_ids: str = Query(""),
+		ab: bool = Query(False),
 	):
 		try:
 			t0 = time.perf_counter()
@@ -750,6 +764,8 @@ def create_app(
 				refresh_key=str(refresh_key or ""),
 				exclude_note_ids=exclude_ids,
 			)
+			if experiment is not None and ab and scene == "rec" and payload["page"] == 1:
+				experiment.decorate(request, response, payload, ctx.registry, user_idx)
 			return {"ok": True, "scene": scene, "tag": use_tag, "feed": payload, "latency_ms": float((time.perf_counter() - t0) * 1000.0)}
 		except ValueError as e:
 			raise HTTPException(status_code=400, detail=str(e)) from e
@@ -771,6 +787,18 @@ def create_app(
 		except KeyError as error:
 			raise HTTPException(status_code=404, detail=str(error)) from error
 		return {"ok": True, "scene": "rec", "tag": use_tag, "feed": payload, "latency_ms": (time.perf_counter() - t0) * 1000}
+
+	@app.post("/api/experiment/events")
+	def experiment_events(request: Request, events: list[ExperimentEvent] = Body(min_length=1, max_length=20)):
+		if experiment is None:
+			raise HTTPException(status_code=404, detail="Recommendation experiment is disabled")
+		try:
+			experiment.record(request.cookies.get(COOKIE), [(event.token, event.kind) for event in events])
+		except ValueError as error:
+			raise HTTPException(status_code=400, detail=str(error)) from error
+		except sqlite3.Error as error:
+			raise HTTPException(status_code=503, detail="Experiment event storage is unavailable") from error
+		return {"ok": True}
 
 	@app.get("/api/note")
 	def note(

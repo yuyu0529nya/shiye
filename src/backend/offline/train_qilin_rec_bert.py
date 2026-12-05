@@ -12,7 +12,9 @@ from pathlib import Path
 import duckdb
 import torch
 from torch import nn
-from transformers import AutoModel, AutoTokenizer
+from transformers import AutoTokenizer
+
+from backend.bert_cross_encoder import BertCrossEncoder, phrase
 
 from backend.offline.evaluate_qilin_bm25 import load_examples, load_texts, metrics
 
@@ -68,23 +70,9 @@ def load_training(connection, data_dir, cutoff):
     return fit, dev[::max(1, len(dev) // 400)][:400], identity
 
 
-class BertCrossEncoder(nn.Module):
-    def __init__(self, encoder_dir):
-        super().__init__()
-        self.encoder = AutoModel.from_pretrained(encoder_dir, local_files_only=True, attn_implementation="sdpa")
-        self.head = nn.Linear(self.encoder.config.hidden_size, 1)
-
-    def forward(self, batch):
-        return self.head(self.encoder(**batch).last_hidden_state[:, 0]).view(-1)
-
-
 def encode(tokenizer, phrases):
     return tokenizer(phrases, padding=True, truncation=True, max_length=512,
                      pad_to_multiple_of=8, return_tensors="pt").to("cuda")
-
-
-def phrase(query, passage):
-    return f"{query or ''} [SEP] {passage}"
 
 
 @torch.inference_mode()

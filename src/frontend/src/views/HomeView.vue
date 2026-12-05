@@ -34,7 +34,10 @@ const refreshSeenNoteIds = ref<number[]>([]);
 const feedExclusions = ref<number[]>([]);
 const brokenImages = ref<Record<string, boolean>>({});
 let observer: IntersectionObserver | null = null;
-const HOME_CACHE_KEY = isDemoMode ? 'qilin_demo_home_cache_v2' : 'qilin_home_cache_v3';
+let experimentObserver: IntersectionObserver | null = null;
+const experimentTargets = new Map<Element, string>();
+const observedTokens = new Set<string>();
+const HOME_CACHE_KEY = isDemoMode ? 'qilin_demo_home_cache_v2' : 'qilin_home_cache_v4';
 const DETAIL_SEED_KEY = 'qilin_detail_seed';
 const loadError = '暂时无法读取笔记，请重试。';
 const pageSize = 20;
@@ -322,8 +325,53 @@ watch(query, () => {
   }, 140);
 });
 
+function observeExperimentCard(element: Element, token?: string) {
+  if (experimentTargets.get(element) === token) return;
+  experimentObserver?.unobserve(element);
+  experimentTargets.delete(element);
+  if (!token || typeof IntersectionObserver === 'undefined') return;
+  experimentTargets.set(element, token);
+  experimentObserver ??= new IntersectionObserver((entries) => {
+    if (document.visibilityState !== 'visible') return;
+    const tokens: string[] = [];
+    for (const entry of entries) {
+      const id = experimentTargets.get(entry.target);
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && id && !observedTokens.has(id)) {
+        observedTokens.add(id);
+        tokens.push(id);
+      }
+    }
+    for (let i = 0; i < tokens.length; i += 20) {
+      const batch = tokens.slice(i, i + 20);
+      void api.experimentEvents(batch.map((id) => ({ token: id, kind: 'impression' })))
+        .catch(() => batch.forEach((id) => observedTokens.delete(id)));
+    }
+  }, { threshold: 0.5 });
+  experimentObserver.observe(element);
+}
+
+function refreshExperimentVisibility() {
+  if (document.visibilityState !== 'visible') return;
+  for (const element of experimentTargets.keys()) {
+    experimentObserver?.unobserve(element);
+    experimentObserver?.observe(element);
+  }
+}
+
+const vExperimentExposure = {
+  mounted: (element: Element, binding: { value?: string }) => observeExperimentCard(element, binding.value),
+  updated: (element: Element, binding: { value?: string }) => observeExperimentCard(element, binding.value),
+  unmounted(element: Element) {
+    experimentObserver?.unobserve(element);
+    experimentTargets.delete(element);
+  },
+};
+
 async function openDetail(it: any) {
   saveHomeCache();
+  if (it?.experiment_token) {
+    void api.experimentEvents([{ token: it.experiment_token, kind: 'click' }]).catch(() => {});
+  }
   try {
     if (uid != null) {
       void api.click(
@@ -378,6 +426,7 @@ async function openDetail(it: any) {
 }
 
 onMounted(async () => {
+  document.addEventListener('visibilitychange', refreshExperimentVisibility);
   if (isDemoMode) {
     void api.demoTopics().then(({ topics, hero_cover }) => {
       featuredTopics.value = topics;
@@ -400,6 +449,9 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  document.removeEventListener('visibilitychange', refreshExperimentVisibility);
+  experimentObserver?.disconnect();
+  experimentTargets.clear();
   if (suggestTimer.value != null) {
     window.clearTimeout(suggestTimer.value);
   }
@@ -514,7 +566,7 @@ watch(
       <p v-if="currentScene === 'rec' && recExhausted" class="feed-notice" role="status">本轮推荐已看完。可以重新浏览，或搜索其他话题。</p>
 
       <div class="grid note-grid">
-        <article v-for="it in items" :key="cardKey(it)" class="card">
+        <article v-for="it in items" :key="cardKey(it)" v-experiment-exposure="it.experiment_token" class="card">
           <button type="button" class="note-entry" :aria-label="it.title" @click="openDetail(it)">
             <span v-if="hasCover(it)" class="note-media">
               <img :src="api.imageUrl(it.cover_image)" alt="" loading="lazy" @error="markImageBroken(it)" />

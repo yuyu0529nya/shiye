@@ -132,11 +132,19 @@ export const api = {
       .join(',');
     return req(
       `/api/feed?scene=${scene}&user_idx=${userIdx}&query=${encodeURIComponent(query)}&page=${page}&page_size=${pageSize}`
+      + (!isDemoMode && scene === 'rec' ? '&ab=1' : '')
       + `${refreshKey ? `&refresh_key=${encodeURIComponent(refreshKey)}` : ''}`
       + `${isDemoMode && galleryOnly ? '&gallery_only=1' : ''}`
       + `${exclude ? `&exclude_note_ids=${encodeURIComponent(exclude)}` : ''}`
     );
   },
+  experimentEvents: (events: Array<{ token: string; kind: 'impression' | 'click' }>) =>
+    req('/api/experiment/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(events),
+      keepalive: true,
+    }),
   suggest: (scene: string, query: string, limit: number = 8) =>
     req(`/api/suggest?scene=${scene}&query=${encodeURIComponent(query)}&limit=${Math.max(1, Math.min(12, Number(limit) || 8))}`),
   note: (scene: string, userIdx: number, requestId: number, noteIdx: number, query: string = '', metaOnly = false) => {
