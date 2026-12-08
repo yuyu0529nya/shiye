@@ -599,9 +599,18 @@ def create_app(
 	app = FastAPI(title="Qilin Online API", version="0.0.1")
 	app.state.ctx = ctx
 	experiment_dir = os.getenv("QILIN_AB_DIR")
-	experiment = RecommendationExperiment(Path(experiment_dir), int(os.getenv("QILIN_AB_SCORER_PORT", "19884"))) if (
-		experiment_dir and ctx.text_baseline
-	) else None
+	experiment = None
+	if experiment_dir and ctx.text_baseline:
+		qwen4_port = os.getenv("QILIN_AB_QWEN4_PORT")
+		attention_port = os.getenv("QILIN_AB_ATTENTION_PORT")
+		experiment = RecommendationExperiment(
+			Path(experiment_dir), int(os.getenv("QILIN_AB_SCORER_PORT", "19884")),
+			qwen4_port=int(qwen4_port) if qwen4_port else None,
+			qwen4_timeout=float(os.getenv("QILIN_AB_QWEN4_TIMEOUT", "3.0")),
+			qwen4_weight=float(os.getenv("QILIN_AB_QWEN4_WEIGHT", "0.6")),
+			attention_port=int(attention_port) if attention_port else None,
+			attention_timeout=float(os.getenv("QILIN_AB_ATTENTION_TIMEOUT", "1.25")),
+		)
 
 	def _resolve_tag(scene: str, explicit_tag: str | None = None) -> str:
 		return app.state.ctx.resolve_scene_tag(scene=scene, explicit_tag=explicit_tag)

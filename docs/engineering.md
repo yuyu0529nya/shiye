@@ -36,7 +36,15 @@
 
 ### 推荐 A/B 测试
 
-在文本版服务上启用。浏览器首次进入推荐首页后固定分到 A 或 B，目标比例为 50/50。A 组沿用现有顺序，B 组用两轮中文 BERT 重排首屏候选的前十条。条件不足或打分服务不可用时，B 组会返回原顺序，并记录实际使用的排序。
+在文本版服务上启用。浏览器首次进入推荐首页时按 50/50 分流，此后通过签名 Cookie 保持分组。三种推荐实验使用独立 ID，同一个事件库可以同时保存它们的记录。
+
+| 实验 | A 组 | B 组 |
+| :--- | :--- | :--- |
+| `rec-bert-top10-v1` | 网页原排序 | 中文 BERT 重排首屏前十 |
+| `rec-qwen4-top10-v1` | BERT | BERT 与 Qwen4 图文排序融合 |
+| `rec-qwen4-attention-top10-v1` | BERT | BERT 与注意力 LoRA 等权融合 |
+
+网页只对推荐首页使用分流。实验记录保留原分组、实际提供的排序和回退状态。线上使用注意力 LoRA 实验。[离线评测和线上验收](experiments/qwen4-attention-ab.md)
 
 先准备文本索引、构建前端，再准备两轮 BERT 权重和对应编码器。打分进程使用支持 BF16 的 CUDA GPU。[BERT 训练命令](experiments/qilin-baseline-comparison.md#复跑两轮中文-bert)
 
@@ -58,12 +66,58 @@ PYTHONPATH=src QILIN_AB_DIR=outputs/recommendation-ab QILIN_AB_SCORER_PORT=19884
   --host 127.0.0.1 --port 18080 --baseline-index outputs/text-baseline.sqlite3
 ```
 
-推荐卡片有至少一半进入视窗时记曝光。每次推荐中的同一篇笔记只记一次曝光和点击，先收到点击时同时补记曝光。汇总按原分组计算点击率，并列出回退到原排序的曝光量。
+推荐卡片有至少一半进入视窗时记曝光。每次推荐中的同一篇笔记只记一次曝光和点击，先收到点击时同时补记曝光。汇总按原分组计算点击率，并列出按回退排序展示的曝光量。
 
 ```bash
 PYTHONPATH=src uv run python -m backend.online.recommendation_experiment \
   outputs/recommendation-ab/events.sqlite3
 ```
+
+#### 注意力 LoRA 重排
+
+准备原生 worker、Qwen4 Q8_0 GGUF 底座和注意力 LoRA GGUF。原生 worker 的构建与 LoRA 训练见[复跑入口](experiments/qwen4-attention-ab.md#复跑入口)。打分服务监听本机地址。权重的 SHA-256 来自该次评测报告，启动时会核对。
+
+```bash
+PYTHONPATH=src uv run python -m backend.online.serve_qwen4_attention \
+  --executable "$ATTENTION_WORKER" --model "$QWEN4_MODEL" \
+  --adapter "$ATTENTION_ADAPTER" --adapter-sha256 "$ATTENTION_SHA256" --port 19920
+```
+
+保留已有的 `QILIN_AB_DIR`、该目录下的密钥和 `QILIN_AB_SCORER_PORT`。启动网页时设置 `QILIN_AB_ATTENTION_PORT=19920`，即可启用 `rec-qwen4-attention-top10-v1`。打分默认等待 1.25 秒，可通过 `QILIN_AB_ATTENTION_TIMEOUT` 配置。服务过载、超时或不可用时，B 组返回 BERT 顺序。事件中的 `assigned` 保留 B 组身份，`served` 记实际排序，`status` 记回退原因。
+
+```bash
+PYTHONPATH=src uv run python -m backend.online.recommendation_experiment \
+  outputs/recommendation-ab/events.sqlite3 --experiment rec-qwen4-attention-top10-v1
+```
+
+切回图文版时，在网页启动环境中移除 `QILIN_AB_ATTENTION_PORT`，按下一节设置图文服务。旧页面签发的事件仍用同一密钥验签，并按各自的实验 ID 入库。部署验收用独立事件库记录测试流量。
+
+#### Qwen4 图文重排
+
+准备一个支持图文输入的 Qwen4-35B-A3B OpenAI 兼容服务，并将模型别名设为 `qwen4-rec`。图文实验和注意力 LoRA 实验分别启用。在启动网页时设置 `QILIN_AB_QWEN4_PORT` 为服务的本机端口，即可启用 `rec-qwen4-top10-v1`。A 组使用现有 BERT 排序，B 组把同样十篇笔记的文字和封面交给 Qwen4，再把两套名次融合。默认 Qwen4 权重为 0.6，最多等 3 秒，分别可通过 `QILIN_AB_QWEN4_WEIGHT` 和 `QILIN_AB_QWEN4_TIMEOUT` 配置。只在新实验开始时调整这些值。
+
+缺少可读封面或 Qwen4 返回超时、无效名次时，B 组沿用 BERT 顺序，正式统计仍按原分组计入。旧实验事件和新实验事件用不同实验 ID 存在同一个库中。切换时保留原密钥，老页面已经签发的曝光和点击仍可入库。
+
+```bash
+PYTHONPATH=src uv run python -m backend.online.recommendation_experiment \
+  outputs/recommendation-ab/events.sqlite3 --experiment rec-qwen4-top10-v1
+```
+
+离线回放用完整公开推荐测试集和冻结的 BERT 候选分数，固定每次请求的候选集合。分别用 `--mode text` 和 `--mode image` 跑两遍，报告 BERT、Qwen4 和融合排序的 MRR@10、命中、有效打分比例与延迟。每条请求的结果随运行写入 SQLite，复跑时可续接。需要公开数据的原始推荐测试 Parquet、正文数据、点击标注与封面索引。
+
+```bash
+PYTHONPATH=src uv run python -m backend.offline.evaluate_qilin_rec_qwen4 \
+  --data-dir datasets --qrels-dir qrels --bert-scores outputs/bert/official-scores.csv \
+  --image-dir image --media-index outputs/note-media.sqlite3 \
+  --ports 19910 --model-revision Qwen4-35B-A3B-Q8_0 \
+  --mode image --output outputs/qwen4-image.sqlite3
+```
+
+两遍跑完后，运行 `backend.offline.compare_qilin_rec_qwen4`，用同一批请求比较有无图片时的重排，逐条统计 MRR 提升与下降，并按用户重采样计算区间。模型返回重复、遗漏或无效编号时，回放和线上一致，沿用 BERT 顺序并记录原因。使用 `--retry-failed` 仅重跑遇到服务错误的请求。
+
+权重下载期间可以先运行图片准备。沿用上面的数据和封面参数，去掉 `--ports`、`--model-revision` 和 `--output`，加入 `--prepare-images outputs/qwen4-covers.sqlite3`。正式回放增设 `--image-cache outputs/qwen4-covers.sqlite3` 时会核对输入和缓存的指纹。使用缓存时，回放延迟不含预先完成的拼图时间。
+
+融合权重可以先在独立开发集上选择。拾页使用两轮 BERT 训练结束后、公开测试开始前的 308 条推荐请求。图文回放完成后，`backend.offline.calibrate_qilin_rec_qwen4` 会检查时间范围及数据指纹，以开发集 MRR@10 从 0.2、0.4、0.6、0.8 和 1.0 中选权重。报告同时给出权重为零的 BERT 对照。冻结的同一权重用于公开测试的纯文字和图文两组，也用于线上 A/B。
 
 ## 训练与部署
 
