@@ -1,0 +1,46 @@
+[
+  {
+    "fold": 0,
+    "fit": 10352,
+    "scored": 11814,
+    "pairs": 161976,
+    "fit_end": 1732661527.0,
+    "start": 1732661588.0,
+    "last_start": 1732672140.0,
+    "purged": 31,
+    "session_overlap": 0
+  },
+  {
+    "fold": 1,
+    "fit": 21008,
+    "scored": 11815,
+    "pairs": 172243,
+    "fit_end": 1732672080.0,
+    "start": 1732672141.0,
+    "last_start": 1732680744.0,
+    "purged": 101,
+    "session_overlap": 0
+  },
+  {
+    "fold": 2,
+    "fit": 32699,
+    "scored": 11814,
+    "pairs": 175533,
+    "fit_end": 1732680685.0,
+    "start": 1732680746.0,
+    "last_start": 1732689208.0,
+    "purged": 103,
+    "session_overlap": 0
+  },
+  {
+    "fold": 3,
+    "fit": 44817,
+    "scored": 11816,
+    "pairs": 174255,
+    "fit_end": 1732689147.0,
+    "start": 1732689209.0,
+    "last_start": 1732699483.0,
+    "purged": 161,
+    "session_overlap": 0
+  }
+]
