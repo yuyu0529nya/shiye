@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="524" viewBox="0 0 560 524" role="img" aria-labelledby="title">
+  <title id="title">18,820 次请求里，Qwen4 复核 498 次，改对 62 次、改错 57 次</title>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;fill:#193f37;font-size:24px}
+    .num{font-family:Georgia,"Times New Roman",serif;font-size:45px;font-weight:600}
+    .red{fill:#a14529}
+    .paper{fill:#fff9e9}
+  </style>
+  <rect width="560" height="524" rx="18" fill="#f7f3e8"/>
+  <path d="M29 26h16v22l-8-5-8 5Z" fill="#a14529"/>
+  <text x="62" y="45" style="font-weight:700;font-size:20px;letter-spacing:2px">SHIYE / RANKING</text>
+  <text x="528" y="45" text-anchor="end" style="font-size:21px">6,265 位用户</text>
+  <path d="M28 65H532M280 143V166H150V189M280 166H410V189" fill="none" stroke="#8a9d90" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="280" y="124" style="font-weight:650;font-size:34px">18,820 次推荐请求</text>
+    <rect x="28" y="188" width="244" height="120" rx="12" fill="#e5eadf"/>
+    <text x="150" y="244" class="num">18,322</text>
+    <text x="150" y="285">保留原排序</text>
+    <rect x="288" y="188" width="244" height="120" rx="12" fill="#183e36"/>
+    <text x="410" y="244" class="num paper">498</text>
+    <text x="410" y="285" class="paper">Qwen4 复核</text>
+  </g>
+  <text x="38" y="357" style="font-weight:650">复核后首位命中情况</text>
+  <text x="522" y="357" text-anchor="end" class="red" style="font-size:22px">调用率 2.65%</text>
+  <path d="M38 376H522" stroke="#bcbca9"/>
+  <text x="38" y="415">未命中 → 命中</text><text x="522" y="415" text-anchor="end" font-weight="700">62</text>
+  <text x="38" y="455" class="red">命中 → 未命中</text><text x="522" y="455" text-anchor="end" font-weight="700" class="red">57</text>
+  <text x="38" y="495">命中状态不变</text><text x="522" y="495" text-anchor="end" font-weight="700">379</text>
+</svg>

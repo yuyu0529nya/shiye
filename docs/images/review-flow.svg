@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">拾页按需复核实验</title>
+  <desc id="desc">18,820 次请求中，18,322 次保留原排序，498 次请 Qwen4 复核。首位从未命中变为命中 62 次，反向 57 次，状态不变 379 次。</desc>
+  <style>
+    text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;fill:#193f37}
+    .k {font-size:15px;font-weight:650;letter-spacing:2.4px}
+    .n {font-family:Georgia,"Times New Roman",serif;font-size:48px;font-weight:600}
+    .h {font-size:21px;font-weight:650}
+    .s {font-size:17px;fill:#51675e}
+    .p {fill:#fff9e9}
+    .r {fill:#a14529}
+  </style>
+  <rect width="960" height="350" rx="16" fill="#f7f3e8"/>
+  <path d="M32 58H928" stroke="#bcbca9"/>
+  <path d="M35 23h13v18l-6.5-4-6.5 4Z" fill="#a14529"/>
+  <text class="k" x="60" y="38">SHIYE   /   RANKING</text>
+  <text class="s" x="928" y="38" text-anchor="end">推荐排序　·　6,265 位用户</text>
+  <g fill="none" stroke="#8a9d90" stroke-width="2">
+    <path d="M220 201H245Q257 201 257 189V130Q257 118 269 118H292M257 193V244Q257 256 269 256H292"/>
+    <path d="M548 256H598M598 226V286" stroke="#b35435"/>
+  </g>
+  <circle cx="257" cy="201" r="5" fill="#193f37"/>
+  <path d="M285 112l8 6-8 6M285 250l8 6-8 6" fill="none" stroke="#8a9d90" stroke-width="2"/>
+  <path d="M590 250l8 6-8 6" fill="none" stroke="#b35435" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text class="n" x="123" y="193">18,820</text>
+    <text class="h" x="123" y="231">推荐请求</text>
+    <rect x="304" y="79" width="244" height="93" rx="12" fill="#e5eadf"/>
+    <text x="426" y="121" class="n" style="font-size:38px">18,322</text>
+    <text x="426" y="151" class="s">沿用轻量模型排序</text>
+    <rect x="304" y="191" width="244" height="130" rx="12" fill="#183e36"/>
+    <text x="426" y="250" class="n p">498</text>
+    <text x="426" y="290" class="h p">Qwen4 复核</text>
+  </g>
+  <text x="603" y="112" class="s">大模型调用率</text>
+  <text x="924" y="117" text-anchor="end" class="h r" style="font-size:32px">2.65%</text>
+  <rect x="603" y="136" width="321" height="11" rx="5" fill="#dcded1"/>
+  <rect x="603" y="136" width="8.5" height="11" rx="4" fill="#a14529"/>
+  <text x="603" y="196" class="s">复核后，第一名是否命中点击？</text>
+  <g class="h">
+    <text x="622" y="233">未命中 → 命中</text><text x="924" y="233" text-anchor="end">62</text>
+    <text x="622" y="271" class="r">命中 → 未命中</text><text x="924" y="271" text-anchor="end" class="r">57</text>
+    <text x="622" y="309" class="s">命中状态不变</text><text x="924" y="309" text-anchor="end" class="s">379</text>
+  </g>
+</svg>
