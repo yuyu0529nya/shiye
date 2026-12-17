@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="520" viewBox="0 0 576 520" role="img" aria-labelledby="title desc">
+  <title id="title">固定预算推荐召回 · Recall@100</title>
+  <desc id="desc">三小时整体从 10.57% 升至 11.16%，该版本最佳时段为 21 至 22 点的 12.41%。空心点代表冻结基线，实心点代表优化结果。</desc>
+  <style>
+    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .number {font-family:Georgia,"Times New Roman",serif;font-weight:bold}
+  </style>
+  <rect width="576" height="520" rx="16" fill="#f8f4e9"/>
+  <text x="26" y="37" font-size="18" fill="#a6462c" font-weight="700" text-anchor="start" letter-spacing="2.6">RECALL@100</text>
+  <text x="548" y="37" font-size="19" fill="#526961" font-weight="500" text-anchor="end" >19–22 点  ·  12,313 次请求</text>
+  <text x="26" y="121" font-size="72" fill="#173f37" font-weight="500" text-anchor="start" class="number">11.16%</text>
+  <text x="550" y="89" font-size="20" fill="#526961" font-weight="500" text-anchor="end" >整体相对提升</text>
+  <text x="550" y="126" font-size="32" fill="#a6462c" font-weight="700" text-anchor="end" >+5.63%</text>
+  <path d="M26 156L550 156" stroke="#c6ccbe" stroke-width="1" />
+  <text x="26" y="197" font-size="23" fill="#173f37" font-weight="650" text-anchor="start" >分时段对照</text>
+  <circle cx="212" cy="190" r="6.3" stroke="#526961" stroke-width="2.6" fill="#faf7ef"/>
+  <text x="228" y="197" font-size="21" fill="#526961" font-weight="500" text-anchor="start" >冻结基线</text>
+  <circle cx="360" cy="190" r="6.3" stroke="#173f37" stroke-width="2.6" fill="#173f37"/>
+  <text x="376" y="197" font-size="21" fill="#173f37" font-weight="500" text-anchor="start" >优化后</text>
+  <path d="M212.7 225L212.7 403" stroke="#c6ccbe" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="212.7" y="425" font-size="18" fill="#526961" font-weight="500" text-anchor="middle" >10%</text>
+  <path d="M290.0 225L290.0 403" stroke="#c6ccbe" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="290.0" y="425" font-size="18" fill="#526961" font-weight="500" text-anchor="middle" >11%</text>
+  <path d="M367.3 225L367.3 403" stroke="#c6ccbe" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="367.3" y="425" font-size="18" fill="#526961" font-weight="500" text-anchor="middle" >12%</text>
+  <text x="26" y="258" font-size="21" fill="#173f37" font-weight="500" text-anchor="start" >19–20 点</text>
+  <path d="M191.8 251L225.9 251" stroke="#173f37" stroke-width="4" />
+  <circle cx="191.8" cy="251" r="6.3" stroke="#526961" stroke-width="2.6" fill="#faf7ef"/>
+  <circle cx="225.9" cy="251" r="6.3" stroke="#173f37" stroke-width="2.6" fill="#173f37"/>
+  <text x="545" y="260" font-size="28" fill="#173f37" font-weight="700" text-anchor="end" >10.17%</text>
+  <text x="26" y="324" font-size="21" fill="#173f37" font-weight="500" text-anchor="start" >20–21 点</text>
+  <path d="M311.1 317L359.7 317" stroke="#173f37" stroke-width="4" />
+  <circle cx="311.1" cy="317" r="6.3" stroke="#526961" stroke-width="2.6" fill="#faf7ef"/>
+  <circle cx="359.7" cy="317" r="6.3" stroke="#173f37" stroke-width="2.6" fill="#173f37"/>
+  <text x="545" y="326" font-size="28" fill="#173f37" font-weight="700" text-anchor="end" >11.90%</text>
+  <text x="26" y="390" font-size="21" fill="#173f37" font-weight="500" text-anchor="start" >21–22 点</text>
+  <path d="M308.7 383L398.7 383" stroke="#a6462c" stroke-width="4" />
+  <circle cx="308.7" cy="383" r="6.3" stroke="#526961" stroke-width="2.6" fill="#faf7ef"/>
+  <circle cx="398.7" cy="383" r="6.3" stroke="#a6462c" stroke-width="2.6" fill="#a6462c"/>
+  <text x="545" y="392" font-size="28" fill="#a6462c" font-weight="700" text-anchor="end" >12.41%</text>
+  <path d="M26 453L546 453" stroke="#c6ccbe" stroke-width="1" />
+  <text x="26" y="493" font-size="21" fill="#a6462c" font-weight="650" text-anchor="start" >21–22 点最高  ·  1,181 次请求</text>
+  <text x="546" y="493" font-size="20" fill="#526961" font-weight="500" text-anchor="end" >固定返回 100 篇</text>
+</svg>

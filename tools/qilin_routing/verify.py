@@ -66,6 +66,58 @@ def latency(summary):
               f"triggered stress P95 {check['p95']:.1f} ms, n={check['stress_n']}")
 
 
+def recall_stages(reference):
+    data = load("recall-stages")
+    for key in ("period", "budget"):
+        require(data[key] == reference[key], key)
+    groups = data["groups"]
+    overall = groups["all"]
+    order = ("baseline", "activity", "admission", "balanced")
+
+    def check_steps(rows, names):
+        for before, after in zip(names, names[1:]):
+            a, b = rows[before], rows[after]
+            close(b["macro"] - a["macro"], b["delta"])
+            require(b["hits"] - a["hits"] == b["gained"] - b["lost"], after)
+
+    for group in groups.values():
+        check_steps(group["stages"], order)
+    for key, rows in data["pool"].items():
+        check_steps(rows, order[:3])
+        for stage in ("activity", "admission"):
+            counted = sum(rows[stage][k] for k in ("wins", "losses", "ties"))
+            require(counted == groups[key]["active"], (key, stage))
+    for key, ref in reference["groups"].items():
+        group = groups[key]
+        require(group["requests"] == ref["requests"] and group["active"] == ref["warm"], key)
+        for stage, name in (("admission", "previous"), ("balanced", "frozen")):
+            for metric in ("hits", "macro"):
+                close(group["stages"][stage][metric], ref["rank"][name][metric])
+
+    hours = ("19", "20", "21")
+    for keys in (hours, ("low", "medium", "high")):
+        parts = [groups[k] for k in keys]
+        for field in ("requests", "active", "clicks"):
+            require(sum(p[field] for p in parts) == overall[field], field)
+        for stage, row in overall["stages"].items():
+            for field in ("hits", "gained", "lost"):
+                if field in row:
+                    require(sum(p["stages"][stage][field] for p in parts) == row[field], (stage, field))
+            total = sum(p["requests"] * p["stages"][stage]["macro"] for p in parts)
+            close(total / overall["requests"], row["macro"])
+
+    contrasts = data["contrasts"]
+    new = data["pool"]["medium"]["admission"]["gained"]
+    require(new == contrasts["new_medium"], "medium entrants")
+    missed = new - contrasts["frozen_medium"]["kept_new"]
+    best = max(hours, key=lambda k: groups[k]["stages"]["balanced"]["macro"])
+    peak = groups[best]["stages"]["balanced"]["macro"]
+    start, end = (overall["stages"][key] for key in ("baseline", "balanced"))
+    print(f"Recall@100 {start['macro']:.4%} -> {end['macro']:.4%} | {best}h {peak:.4%} | "
+          f"relative {end['macro'] / start['macro'] - 1:+.2%} | hits {end['hits'] - start['hits']:+d} | "
+          f"medium entrants missed {missed}/{new}")
+
+
 def recall():
     data = load("recall")
     groups = data["groups"]
@@ -83,7 +135,7 @@ def recall():
             ref = overall["rank"]["frozen"]
             close(result["macro"] - ref["macro"], result["delta"])
             require(result["gained"] - result["lost"] == hits - ref["hits"], name)
-    print(f"Evening Recall@100 {overall['rank']['frozen']['macro']:.4%}")
+    recall_stages(data)
 
 
 if __name__ == "__main__":
