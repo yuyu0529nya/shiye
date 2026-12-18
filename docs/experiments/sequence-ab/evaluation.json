@@ -1,0 +1,45 @@
+{
+  "primary": "balanced",
+  "champion": "new",
+  "baseline": "old",
+  "strategies": {
+    "balanced": [
+      0.1,
+      0.16,
+      0.65,
+      2
+    ],
+    "mild": [
+      0.05,
+      0.08,
+      0.325,
+      2
+    ],
+    "only_repeat": [
+      0.0,
+      0.0,
+      0.65,
+      2
+    ],
+    "only_topic": [
+      0.0,
+      0.16,
+      0.0,
+      2
+    ],
+    "only_spread": [
+      0.1,
+      0.0,
+      0.0,
+      2
+    ]
+  },
+  "public": "common",
+  "robustness": "fixed",
+  "date": "exact",
+  "tuning": "exact",
+  "cost_guard": 0.98,
+  "new_users": "same history-free fallback",
+  "digest": "cb4c67defac9e4ae77913c66de1a93e93a841336de99ba9d2a95ef70e5710681",
+  "code": "db12fce64747d23398c314424933f8a2fdf259c996fcababb5e1848c6d1a2e23"
+}

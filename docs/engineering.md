@@ -36,15 +36,40 @@
 
 ### 推荐 A/B 测试
 
-在文本版服务上启用。浏览器首次进入推荐首页时按 50/50 分流，此后通过签名 Cookie 保持分组。三种推荐实验使用独立 ID，同一个事件库可以同时保存它们的记录。
+发现页通过 `/api/feed?scene=rec&ab=1` 参与分流。签名 Cookie 标识浏览器，按实验编号和浏览器做 HMAC 哈希，50/50 固定分组。同一浏览器切换档案仍在同组。旧事件按原编号验签入库，不能与新实验合并。
 
 | 实验 | A 组 | B 组 |
 | :--- | :--- | :--- |
-| `rec-bert-top10-v1` | 网页原排序 | 中文 BERT 重排首屏前十 |
-| `rec-qwen4-top10-v1` | BERT | BERT 与 Qwen4 图文排序融合 |
+| **`rec-sequence-mild-v1` · 当前** | 原序列召回 + LambdaRank | 相同前百 + 联合排序 + 轻度去重 |
+| `rec-qwen4-history-top10-v1` · 上一版 | BERT | 注意力 LoRA 与阅读历史融合 |
 | `rec-qwen4-attention-top10-v1` | BERT | BERT 与注意力 LoRA 等权融合 |
+| `rec-qwen4-top10-v1` | BERT | BERT 与 Qwen4 图文排序融合 |
+| `rec-bert-top10-v1` | 网页原排序 | 中文 BERT 重排首屏前十 |
 
-网页只对推荐首页使用分流。实验记录保留原分组、实际提供的排序和回退状态。线上使用注意力 LoRA 实验。[离线评测和线上验收](experiments/qwen4-attention-ab.md)
+#### 原序列召回和新版排序
+
+先准备文本索引、构建前端并生成[版本化排序文件](../tools/sequence_ab)。文件只含有历史的档案，每行包括相同 100 篇笔记的两套顺序、新排序分数、大类、细类和召回位置。模型和用户档案在构建时冻结，数据更新需要重新生成文件。线上无需启动模型打分服务。
+
+```bash
+export QILIN_AB_DIR="$PWD/outputs/recommendation-ab"
+mkdir -p "$QILIN_AB_DIR"
+if [ ! -e "$QILIN_AB_DIR/secret" ]; then
+  (umask 077; python3 -c 'import os,secrets,pathlib; (pathlib.Path(os.environ["QILIN_AB_DIR"])/"secret").open("xb").write(secrets.token_bytes(32))')
+fi
+unset QILIN_AB_ATTENTION_PORT QILIN_AB_QWEN4_PORT QILIN_AB_HISTORY_DIR
+export QILIN_AB_SEQUENCE="$PWD/outputs/sequence/release.npz"
+CUDA_VISIBLE_DEVICES="" PYTHONPATH=src uv run python -m backend.online.api.main \
+  --host 127.0.0.1 --port 18080 --baseline-index outputs/text-baseline.sqlite3
+```
+
+- **翻页**　先排除用户已刷过的笔记，再从剩余名单排序。按浏览器、用户、刷新标识、排除集合与页大小缓存 30 分钟，单进程保留最近 4,096 份。翻页复用同一顺序。名单用尽后不从前百之外补位。接口的 `scores.final` 为最终名次的倒数。
+- **曝光**　仅给第一页前十签发一小时有效的事件凭证。页面处于前台且卡片可见面积至少 50% 时上报，点击可补记曝光。同一实验、浏览器、请求、笔记只计一次。B 的曝光统计仅使用该实验最近 24 小时实际由 B 提供的曝光。
+- **回退**　无历史的档案记为 `baseline/no_history`。B 读取曝光失败记为 `control/sequence_fallback`。创建 `$QILIN_AB_DIR/pause-sequence` 可立即让 B 使用 A 的顺序，状态为 `sequence_paused`。移除该标记后恢复。文件缺失、版本不符、前百集合不同或分数异常会阻止启动，部署时保留上一版服务与配置供整版回滚。
+- **统计**　执行 `python3 tools/sequence_ab/report.py "$QILIN_AB_DIR/events.sqlite3"`。主表按原分组统计浏览器、曝光、点击和 CTR，明细按实际策略与回退原因拆分。零曝光时 CTR 为空。浏览器之间共享 B 的全局曝光计数，解读差异时需考虑该依赖。
+
+[本次离线指标与线上验收](experiments/sequence-ab) · [上一轮注意力 LoRA 评测](experiments/qwen4-attention-ab.md)
+
+#### 历史实验 · BERT 服务
 
 先准备文本索引、构建前端，再准备两轮 BERT 权重和对应编码器。打分进程使用支持 BF16 的 CUDA GPU。[BERT 训练命令](experiments/qilin-baseline-comparison.md#复跑两轮中文-bert)
 

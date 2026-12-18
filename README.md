@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <a href="#推荐召回">推荐召回</a> · <a href="#排序效果">排序</a> · <a href="#网页演示">演示</a> · <a href="#大模型何时值得调用">推理</a> · <a href="#复核实验">复核</a> · <a href="#本地运行">运行</a>
+  <a href="#从全库到前十">端到端推荐</a> · <a href="#推荐召回">召回</a> · <a href="#排序效果">排序</a> · <a href="#网页演示">演示</a> · <a href="#大模型何时值得调用">推理</a> · <a href="#复核实验">复核</a> · <a href="#本地运行">运行</a>
 </p>
 
 **拾页**是一个中文笔记搜索与个性化推荐系统，收录了小红书 Qilin 数据集中的近 **198 万篇笔记**。输入关键词查找笔记，或在发现页根据最近读过的内容探索新主题。
@@ -19,6 +19,29 @@
 [BM25](docs/experiments/bm25.json) · [搜索打分](docs/experiments/benchmarks/search-reranking.json) · [推荐打分](docs/experiments/benchmarks/recommendation-reranking.json) · [翻页耗时](docs/experiments/feed-pages.json)
 
 </details>
+
+## 从全库到前十
+
+**同样的 100 篇笔记，换一种排法，6,167 次请求中多了 173 次能在前十找到用户点过的笔记。** 我们保留原序列召回，将用户近期兴趣、笔记图文相似度和历史反馈一起用于排序。前两名保持不动，从第三名起适当降低重复内容的优先级。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/sequence-ab-mobile.svg">
+  <img src="docs/images/sequence-ab.svg" width="1000" alt="离线回放中，B 相对 A 的前十命中率从 4.135% 升至 6.940%。相比只用新版排序，轻度去重使前十覆盖的笔记从 29,261 篇增至 33,942 篇。">
+</picture>
+
+| Qilin 离线回放 | 前十命中请求 | Hit@10 | NDCG@10 | 覆盖笔记 | 同用户重复率 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| A · 原 LambdaRank | 255 | 4.135% | 0.008947 | 32,899 | 23.05% |
+| 仅新版排序 | 421 | 6.827% | 0.016975 | 29,261 | 32.99% |
+| **B · 新版排序 + 轻度去重** | **428** | **6.940%** | **0.017132** | **33,942** | 23.17% |
+
+**排序贡献了大部分命中提升。** B 相比 A 的 Hit@10 提高 **2.805 个百分点**，按用户配对抽样的 95% 区间为 +2.123 至 +3.523 个百分点。NDCG@10 相对提升 **91.5%**，说明命中的笔记也排得更靠前。
+
+**去重改善了覆盖。** 相比只用新版排序，轻度去重多展示了 **4,681 篇**不同笔记，重复率降低 **9.82 个百分点**，接近 A 组。多命中的 7 次请求仍在统计波动范围内。加大去重力度能覆盖更多笔记，但命中请求降到了 407 次。
+
+这批请求来自 11 月 27 日 22:00 起的后续时段，共 2,940 位用户、24,278 次点击。每次保留 3,000 个召回位置，筛到 210 篇，再选 100 篇排出前十。三组 Recall@100 均为 8.9222%。未召回的点击也参与计分。下节 11.16% 来自当天更早的三个小时。
+
+[完整结果与置信区间](docs/experiments/sequence-ab) · [下载指标表](docs/experiments/sequence-ab/summary.csv) · [训练与部署](tools/sequence_ab) · [线上分流](#线上推荐-ab)
 
 ## 推荐召回
 
@@ -158,26 +181,33 @@
 
 ## 线上推荐 A/B
 
-发现页按浏览器稳定分组。A 组用 BERT，B 组将 BERT 与 Qwen4 注意力 LoRA 的排名等权融合。两组只调整 BERT 前十，候选范围比全曝光排序小。LoRA 服务不可用时回退到 BERT，事件同时记录原分组和实际策略。
+发现页正在运行 **`rec-sequence-mild-v1`**。浏览器首次访问时按 50/50 分组，之后保持固定。两组共用原序列召回和同一份前百候选，A 用 LambdaRank，B 用新版排序和轻度去重。搜索不参与分流。
 
-在同一批 11,115 条公开请求的**离线回放**中，MRR@10 从 **0.61451** 提高到 **0.62000**，差值的 95% 区间为 [+0.00175, +0.00914]。上线验收时两组均无正式用户曝光与点击，尚无真实 CTR 提升结论。
+- **批量计算**　15,482 个档案中，11,884 个有阅读历史，预先生成两套排序。其余 3,598 个档案共用兜底，单独标记。
+- **请求时调整**　B 组根据最近 24 小时的真实可见曝光调整前十，优先减少同一浏览器看过的笔记和当前列表里的相似主题。曝光读取失败时回退 A 组，记录原分组、实际排序和原因。
+- **线上看点击率**　首页前十的卡片至少有一半可见时上报曝光，点击可补记曝光，同一浏览器按请求和笔记去重。上方的命中率来自历史日志回放，真实 CTR 要等两组积累足够的访问量才能比较。
+
+[线上实现](src/backend/online/sequence_experiment.py) · [验收与回退](docs/engineering.md#推荐-ab-测试) · [验证记录](docs/experiments/sequence-ab#四线上验收)
 
 <details>
-<summary>注意力层 LoRA 与输出层 LoRA 的对照</summary>
+<summary>历史实验 · BERT 与 Qwen4 注意力 LoRA 融合</summary>
+
+在 11,115 条公开请求的离线回放中，只重排 BERT 前十。等权融合后，MRR@10 从 **0.61451** 提高到 **0.62000**，差值的 95% 区间为 [+0.00175, +0.00914]。该实验的候选来自已曝光列表，和从全库开始的端到端指标分开报告。
 
 <img src="docs/images/recommendation-attention.png" width="900" alt="注意力层 LoRA 与 BERT 融合后，MRR@10 比 BERT 高 0.00549。">
 
 使用 59,048 条较早的点击请求微调 Qwen4 最后一个全注意力块的四个投影。输出层 LoRA 单独排序为 0.59187，注意力 LoRA 单独排序为 0.61777。融合后有 1,916 条请求首个点击提前，1,758 条推后。三条候选不足的请求沿用 BERT 排序并计入总分。
 
-</details>
-
 [训练与验收](docs/experiments/qwen4-attention-ab.md) · [分流与事件归因](src/backend/online/recommendation_experiment.py) · [部署说明](docs/engineering.md#推荐-ab-测试)
+
+</details>
 
 ## 复核实验
 
 克隆仓库后，在根目录运行以下命令。基础检查只需 Python 标准库，无需下载模型、图片和数据集。安装 NumPy 后还会运行特征测试。
 
 ```bash
+python3 tools/sequence_ab/verify.py
 python3 tools/qilin_ranking/verify.py
 python3 tools/qilin_routing/verify.py
 python3 src/backend/offline/verify_reading_metrics.py docs/experiments

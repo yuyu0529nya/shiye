@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+<title id="title">前十命中与推荐覆盖 · Qilin 离线回放</title>
+<desc id="desc">左图或上图对比两组命中率。右图或下图对比新版排序加去重前后的覆盖。</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect width="1000" height="310" rx="16" fill="#f8f4e9"/>
+<text x="36" y="40" fill="#4b655d" font-size="17" font-weight="600" text-anchor="start">QILIN   /   离线回放    ·    6,167 次请求    ·    固定前百</text>
+<text x="36" y="96" fill="#153f38" font-size="24" font-weight="700" text-anchor="start">前十命中率</text>
+<text x="468" y="96" fill="#ae472b" font-size="32" font-weight="700" text-anchor="end">+67.8%</text>
+<text x="36" y="150" fill="#4b655d" font-size="18" font-weight="600" text-anchor="start">A  原排序</text>
+<text x="468" y="150" fill="#153f38" font-size="22" font-weight="700" text-anchor="end">4.135%</text>
+<rect x="36" y="163" width="432" height="13" rx="6.5" fill="#e7e6d7"/>
+<rect x="36" y="163" width="257" height="13" rx="6.5" fill="#93aea2"/>
+<text x="36" y="223" fill="#153f38" font-size="18" font-weight="600" text-anchor="start">B  新排序 + 轻度去重</text>
+<text x="468" y="223" fill="#153f38" font-size="22" font-weight="700" text-anchor="end">6.940%</text>
+<rect x="36" y="236" width="432" height="13" rx="6.5" fill="#e7e6d7"/>
+<rect x="36" y="236" width="432" height="13" rx="6.5" fill="#153f38"/>
+<text x="531" y="96" fill="#153f38" font-size="24" font-weight="700" text-anchor="start">前十覆盖的笔记数</text>
+<text x="963" y="96" fill="#ae472b" font-size="32" font-weight="700" text-anchor="end">+16.0%</text>
+<text x="531" y="150" fill="#4b655d" font-size="18" font-weight="600" text-anchor="start">仅新排序</text>
+<text x="963" y="150" fill="#153f38" font-size="22" font-weight="700" text-anchor="end">29,261</text>
+<rect x="531" y="163" width="432" height="13" rx="6.5" fill="#e7e6d7"/>
+<rect x="531" y="163" width="372" height="13" rx="6.5" fill="#93aea2"/>
+<text x="531" y="223" fill="#153f38" font-size="18" font-weight="600" text-anchor="start">新排序 + 轻度去重</text>
+<text x="963" y="223" fill="#153f38" font-size="22" font-weight="700" text-anchor="end">33,942</text>
+<rect x="531" y="236" width="432" height="13" rx="6.5" fill="#e7e6d7"/>
+<rect x="531" y="236" width="432" height="13" rx="6.5" fill="#153f38"/>
+<path d="M500 68 V264" stroke="#ced5c8"/>
+</svg>

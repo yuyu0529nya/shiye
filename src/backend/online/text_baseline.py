@@ -268,7 +268,7 @@ class TextBaselineScene:
         return ranked
 
     def build_feed(self, user_idx, query, page, page_size, refresh_key="", exclude_note_ids=None, record_exposure=True,
-                   recent_note_ids=()):
+                   recent_note_ids=(), sequence_slate=None):
         started = time.perf_counter()
         request_ms = time.time_ns() // 1_000_000
         start = (page - 1) * page_size
@@ -280,7 +280,13 @@ class TextBaselineScene:
         ranked_with_model = False
         ranked_limit = 0
         with self.runtime.connect() as db:
-            if strategy == "bm25":
+            recall_ranks = {}
+            if sequence_slate is not None:
+                strategy, ids, recall_ranks = sequence_slate
+                ranked = [(note, 1.0 / i, "根据近期阅读兴趣推荐") for i, note in enumerate(ids, 1)]
+                ranked_with_model = True
+                ranked_limit = len(ranked)
+            elif strategy == "bm25":
                 rank_scene, context = "search", query.strip()
                 ranked = self._search(db, context)
             else:
@@ -288,8 +294,7 @@ class TextBaselineScene:
                 history = self._history(db, user_idx)
                 ranked = self._recommend(db, history)
             eligible = [row for row in ranked if row[0] not in excluded]
-            recall_ranks = {}
-            if self.runtime.ranker is not None:
+            if sequence_slate is None and self.runtime.ranker is not None:
                 ranker = self.runtime.ranker
                 recall_ranks = {note: i for i, (note, _, _) in enumerate(eligible, 1)}
                 try:

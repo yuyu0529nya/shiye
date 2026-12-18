@@ -20,7 +20,9 @@ from backend.online.qwen4_reranker import Qwen4Reranker, cover_sheet, fuse_order
 EXPERIMENT = "rec-bert-top10-v1"
 QWEN4_EXPERIMENT = "rec-qwen4-top10-v1"
 ATTENTION_EXPERIMENT = "rec-qwen4-attention-top10-v1"
-EXPERIMENTS = (EXPERIMENT, QWEN4_EXPERIMENT, ATTENTION_EXPERIMENT)
+HISTORY_EXPERIMENT = "rec-qwen4-history-top10-v1"
+SEQUENCE_EXPERIMENT = "rec-sequence-mild-v1"
+EXPERIMENTS = (EXPERIMENT, QWEN4_EXPERIMENT, ATTENTION_EXPERIMENT, HISTORY_EXPERIMENT, SEQUENCE_EXPERIMENT)
 ATTENTION_WEIGHT = 0.5
 COOKIE = "shiye_experiment_visitor"
 TOKEN_LIFETIME = 3600
@@ -87,7 +89,7 @@ class RecommendationExperiment:
         bucket = hmac.new(self.secret, f"{self.name}:{visitor}".encode(), hashlib.sha256).digest()[0]
         return "control" if bucket < 128 else "treatment"
 
-    def decorate(self, request, response, feed, registry, user_idx):
+    def identify(self, request, response):
         visitor = self.visitor(request.cookies.get(COOKIE))
         if visitor is None:
             visitor = secrets.token_hex(16)
@@ -95,24 +97,31 @@ class RecommendationExperiment:
                                 httponly=True, samesite="lax", secure=request.url.scheme == "https")
         response.headers["Cache-Control"] = "private, no-store"
 
-        assigned = self.assignment(visitor)
+        return visitor, self.assignment(visitor)
+
+    def decorate(self, request, response, feed, registry, user_idx):
+        visitor, assigned = self.identify(request, response)
         items = feed["items"][:10]
         order, served, status = self.select_order(registry, user_idx, items, assigned)
         if order is not None:
             items = [items[i] for i in order]
             feed["items"][:len(items)] = items
             feed["stages"]["ranking"]["enabled"] = True
+        self.stamp(feed, visitor, assigned, served, status, reordered=order is not None)
+        if order is not None and hasattr(registry, "mark_ranked_request"):
+            registry.mark_ranked_request("rec", user_idx, feed["request_id"], feed["items"])
+
+    def stamp(self, feed, visitor, assigned, served, status, *, reordered=False):
+        items = feed["items"][:10]
         expiry = int(time.time()) + TOKEN_LIFETIME
         for position, item in enumerate(items, 1):
-            if order is not None:
+            if reordered:
                 item["stage_ranks"]["ranking"] = position
                 item["stage_ranks"]["rerank"] = position
             item["experiment_token"] = self.sign(
                 [self.name, visitor, expiry, feed["request_id"], item["note_idx"],
                  position, assigned, served, status]
             )
-        if order is not None and hasattr(registry, "mark_ranked_request"):
-            registry.mark_ranked_request("rec", user_idx, feed["request_id"], feed["items"])
         feed["experiment"] = {"name": self.name, "assigned": assigned, "served": served, "status": status}
 
     def select_order(self, registry, user_idx, items, assigned):

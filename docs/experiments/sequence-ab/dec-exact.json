@@ -1,0 +1,203 @@
+{
+  "requests": 4,
+  "users": 1,
+  "clicks": 19,
+  "warm": 4,
+  "arms": {
+    "new": {
+      "recall10": 0.0,
+      "hit10": 0.0,
+      "mrr10": 0.0,
+      "ndcg10": 0.0,
+      "map10": 0.0,
+      "hits10": 0,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 0,
+      "distinct10": 18,
+      "catalog_coverage10": 9.07286417216667e-06,
+      "requests": 4,
+      "distinct": 18,
+      "topics": 1.0,
+      "subtopics": 2.25,
+      "repeat": 0.55,
+      "share100": 1.0,
+      "text_distance": 0.17434705098470052,
+      "cover_distance": 0.4186705918539138
+    },
+    "old": {
+      "recall10": 0.25,
+      "hit10": 0.25,
+      "mrr10": 0.03125,
+      "ndcg10": 0.07886621919643219,
+      "map10": 0.03125,
+      "hits10": 1,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 1,
+      "distinct10": 34,
+      "catalog_coverage10": 1.7137632325203712e-05,
+      "requests": 4,
+      "distinct": 34,
+      "topics": 1.75,
+      "subtopics": 3.0,
+      "repeat": 0.15000000000000002,
+      "share100": 1.0,
+      "text_distance": 0.3110206815931532,
+      "cover_distance": 0.5037820604112414
+    },
+    "balanced": {
+      "recall10": 0.0,
+      "hit10": 0.0,
+      "mrr10": 0.0,
+      "ndcg10": 0.0,
+      "map10": 0.0,
+      "hits10": 0,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 0,
+      "distinct10": 29,
+      "catalog_coverage10": 1.4617392277379636e-05,
+      "requests": 4,
+      "distinct": 29,
+      "topics": 1.5,
+      "subtopics": 3.0,
+      "repeat": 0.275,
+      "share100": 1.0,
+      "text_distance": 0.24914584689670138,
+      "cover_distance": 0.4488489203982883
+    },
+    "mild": {
+      "recall10": 0.0,
+      "hit10": 0.0,
+      "mrr10": 0.0,
+      "ndcg10": 0.0,
+      "map10": 0.0,
+      "hits10": 0,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 0,
+      "distinct10": 23,
+      "catalog_coverage10": 1.1593104219990745e-05,
+      "requests": 4,
+      "distinct": 23,
+      "topics": 1.25,
+      "subtopics": 2.5,
+      "repeat": 0.42500000000000004,
+      "share100": 1.0,
+      "text_distance": 0.19921868642171223,
+      "cover_distance": 0.4286956105913435
+    },
+    "only_repeat": {
+      "recall10": 0.25,
+      "hit10": 0.25,
+      "mrr10": 0.03125,
+      "ndcg10": 0.07886621919643219,
+      "map10": 0.03125,
+      "hits10": 1,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 1,
+      "distinct10": 27,
+      "catalog_coverage10": 1.3609296258250006e-05,
+      "requests": 4,
+      "distinct": 27,
+      "topics": 1.0,
+      "subtopics": 2.0,
+      "repeat": 0.32499999999999996,
+      "share100": 1.0,
+      "text_distance": 0.1991392135620117,
+      "cover_distance": 0.43142805780683247
+    },
+    "only_topic": {
+      "recall10": 0.0,
+      "hit10": 0.0,
+      "mrr10": 0.0,
+      "ndcg10": 0.0,
+      "map10": 0.0,
+      "hits10": 0,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 0,
+      "distinct10": 19,
+      "catalog_coverage10": 9.576912181731486e-06,
+      "requests": 4,
+      "distinct": 19,
+      "topics": 1.5,
+      "subtopics": 3.0,
+      "repeat": 0.525,
+      "share100": 1.0,
+      "text_distance": 0.17991871303982207,
+      "cover_distance": 0.36596638134547643
+    },
+    "only_spread": {
+      "recall10": 0.0,
+      "hit10": 0.0,
+      "mrr10": 0.0,
+      "ndcg10": 0.0,
+      "map10": 0.0,
+      "hits10": 0,
+      "recall100": 0.3055555555555556,
+      "hits100": 3,
+      "users_hit_requests": 0,
+      "distinct10": 18,
+      "catalog_coverage10": 9.07286417216667e-06,
+      "requests": 4,
+      "distinct": 18,
+      "topics": 1.0,
+      "subtopics": 2.25,
+      "repeat": 0.55,
+      "share100": 1.0,
+      "text_distance": 0.17434705098470052,
+      "cover_distance": 0.4186705918539138
+    }
+  },
+  "paired": {
+    "new vs old": {
+      "requests": [
+        0,
+        1
+      ],
+      "clicks": [
+        0,
+        1
+      ]
+    },
+    "balanced vs new": {
+      "requests": [
+        0,
+        0
+      ],
+      "clicks": [
+        0,
+        0
+      ]
+    },
+    "balanced vs old": {
+      "requests": [
+        0,
+        1
+      ],
+      "clicks": [
+        0,
+        1
+      ]
+    },
+    "mild vs new": {
+      "requests": [
+        0,
+        0
+      ],
+      "clicks": [
+        0,
+        0
+      ]
+    }
+  },
+  "slices": {},
+  "warm_hits": [
+    10,
+    5,
+    3
+  ]
+}
