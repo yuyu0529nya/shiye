@@ -1,0 +1,108 @@
+{
+  "grid": [
+    {
+      "rate": 0,
+      "cut": 1000000.0,
+      "changed": 0,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "rate": 0.025,
+      "cut": 0.385296872165054,
+      "changed": 79,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "rate": 0.05,
+      "cut": 0.14010721391532543,
+      "changed": 157,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "rate": 0.1,
+      "cut": -0.049773246236145485,
+      "changed": 314,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "rate": 0.2,
+      "cut": -0.20159505009651157,
+      "changed": 628,
+      "clicks": {
+        "gained": 3,
+        "lost": 3,
+        "net": 0
+      },
+      "requests": {
+        "gained": 3,
+        "lost": 3,
+        "net": 0
+      },
+      "recovered": 3,
+      "previous": 0
+    },
+    {
+      "rate": 1.0,
+      "cut": -2.535553753376007,
+      "changed": 3138,
+      "clicks": {
+        "gained": 12,
+        "lost": 17,
+        "net": -5
+      },
+      "requests": {
+        "gained": 10,
+        "lost": 16,
+        "net": -6
+      },
+      "recovered": 12,
+      "previous": 0
+    }
+  ],
+  "chosen": 0,
+  "code": "0aaea733cd683c89fcf7ab66daea36acf4f99f6f751ddb7383a29801c3b7a2f3"
+}

@@ -1,0 +1,24 @@
+{
+  "teacher_rows": 495276,
+  "groups": 27655,
+  "rows": 960996,
+  "clicks": 243352,
+  "requests": 67983,
+  "train_finish": 1732705199,
+  "hard": {
+    "negatives": 159888,
+    "positives": 101602,
+    "logit": -0.9914236261549232,
+    "similarity": 0.2629319633622697,
+    "subtopic": 0.32150630441308914,
+    "topic": 0.4774029320524367
+  },
+  "random": {
+    "negatives": 159888,
+    "positives": 101602,
+    "logit": -1.2023255331454794,
+    "similarity": 0.2189458982330521,
+    "subtopic": 0.2266273891724207,
+    "topic": 0.37613829680776545
+  }
+}

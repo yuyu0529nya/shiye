@@ -1,0 +1,278 @@
+{
+  "early": [
+    {
+      "changed": 0,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 2,
+      "previous": 2
+    },
+    {
+      "changed": 89,
+      "clicks": {
+        "gained": 1,
+        "lost": 0,
+        "net": 1
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 0,
+        "net": 1
+      },
+      "recovered": 3,
+      "previous": 2
+    },
+    {
+      "changed": 198,
+      "clicks": {
+        "gained": 1,
+        "lost": 2,
+        "net": -1
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 2,
+        "net": -1
+      },
+      "recovered": 3,
+      "previous": 2
+    },
+    {
+      "changed": 472,
+      "clicks": {
+        "gained": 1,
+        "lost": 3,
+        "net": -2
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 3,
+        "net": -2
+      },
+      "recovered": 3,
+      "previous": 2
+    },
+    {
+      "changed": 1002,
+      "clicks": {
+        "gained": 1,
+        "lost": 4,
+        "net": -3
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 4,
+        "net": -3
+      },
+      "recovered": 3,
+      "previous": 2
+    },
+    {
+      "changed": 4742,
+      "clicks": {
+        "gained": 10,
+        "lost": 31,
+        "net": -21
+      },
+      "requests": {
+        "gained": 9,
+        "lost": 26,
+        "net": -17
+      },
+      "recovered": 12,
+      "previous": 2
+    }
+  ],
+  "later": [
+    {
+      "changed": 0,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 3,
+      "previous": 3
+    },
+    {
+      "changed": 239,
+      "clicks": {
+        "gained": 1,
+        "lost": 0,
+        "net": 1
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 0,
+        "net": 1
+      },
+      "recovered": 4,
+      "previous": 3
+    },
+    {
+      "changed": 406,
+      "clicks": {
+        "gained": 1,
+        "lost": 1,
+        "net": 0
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 1,
+        "net": 0
+      },
+      "recovered": 4,
+      "previous": 3
+    },
+    {
+      "changed": 871,
+      "clicks": {
+        "gained": 1,
+        "lost": 3,
+        "net": -2
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 3,
+        "net": -2
+      },
+      "recovered": 4,
+      "previous": 3
+    },
+    {
+      "changed": 1660,
+      "clicks": {
+        "gained": 6,
+        "lost": 11,
+        "net": -5
+      },
+      "requests": {
+        "gained": 5,
+        "lost": 10,
+        "net": -5
+      },
+      "recovered": 9,
+      "previous": 3
+    },
+    {
+      "changed": 6136,
+      "clicks": {
+        "gained": 20,
+        "lost": 44,
+        "net": -24
+      },
+      "requests": {
+        "gained": 16,
+        "lost": 38,
+        "net": -22
+      },
+      "recovered": 22,
+      "previous": 3
+    }
+  ],
+  "extra": [
+    {
+      "changed": 0,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "changed": 21,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "changed": 55,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "changed": 113,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "changed": 238,
+      "clicks": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "requests": {
+        "gained": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "recovered": 0,
+      "previous": 0
+    },
+    {
+      "changed": 1175,
+      "clicks": {
+        "gained": 1,
+        "lost": 9,
+        "net": -8
+      },
+      "requests": {
+        "gained": 1,
+        "lost": 9,
+        "net": -8
+      },
+      "recovered": 1,
+      "previous": 0
+    }
+  ]
+}
