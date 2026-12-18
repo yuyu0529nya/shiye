@@ -1,0 +1,19 @@
+{
+  "order": {
+    "changed": 45564,
+    "prepend": 41370,
+    "append": 8
+  },
+  "fit": {
+    "requests": 67983,
+    "impressions": 960996,
+    "clicks": 243352,
+    "max_visible": 1732705199
+  },
+  "valid": {
+    "requests": 5620,
+    "impressions": 74165,
+    "clicks": 18110,
+    "max_visible": 1732709699
+  }
+}
