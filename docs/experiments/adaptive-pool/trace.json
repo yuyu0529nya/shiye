@@ -1,0 +1,113 @@
+{
+  "early": {
+    "counts": {
+      "reference": {
+        "hits": 431,
+        "requests": 395
+      },
+      "fixed": {
+        "hits": 457,
+        "requests": 409
+      },
+      "adaptive": {
+        "hits": 442,
+        "requests": 395
+      },
+      "routed": {
+        "hits": 452,
+        "requests": 406
+      }
+    },
+    "stages": {
+      "regained": {
+        "pool": 206,
+        "top100": 108,
+        "top10": 2
+      },
+      "displaced": {
+        "pool": 26,
+        "top100": 0,
+        "top10": 0
+      },
+      "fresh": {
+        "pool": 60,
+        "top100": 4,
+        "top10": 2
+      }
+    }
+  },
+  "later": {
+    "counts": {
+      "reference": {
+        "hits": 456,
+        "requests": 428
+      },
+      "fixed": {
+        "hits": 453,
+        "requests": 421
+      },
+      "adaptive": {
+        "hits": 461,
+        "requests": 427
+      },
+      "routed": {
+        "hits": 464,
+        "requests": 430
+      }
+    },
+    "stages": {
+      "regained": {
+        "pool": 243,
+        "top100": 144,
+        "top10": 2
+      },
+      "displaced": {
+        "pool": 57,
+        "top100": 0,
+        "top10": 0
+      },
+      "fresh": {
+        "pool": 172,
+        "top100": 4,
+        "top10": 1
+      }
+    }
+  },
+  "extra": {
+    "counts": {
+      "reference": {
+        "hits": 120,
+        "requests": 113
+      },
+      "fixed": {
+        "hits": 116,
+        "requests": 108
+      },
+      "adaptive": {
+        "hits": 116,
+        "requests": 108
+      },
+      "routed": {
+        "hits": 119,
+        "requests": 111
+      }
+    },
+    "stages": {
+      "regained": {
+        "pool": 51,
+        "top100": 29,
+        "top10": 0
+      },
+      "displaced": {
+        "pool": 0,
+        "top100": 0,
+        "top10": 0
+      },
+      "fresh": {
+        "pool": 7,
+        "top100": 0,
+        "top10": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "train": 5601,
+  "development": 3138,
+  "reference": {
+    "recall10": 0.03824739250297163,
+    "hit10": 0.09209687699171447,
+    "mrr10": 0.03513713112183475,
+    "ndcg10": 0.025530107128439086,
+    "map10": 0.014910758947489956,
+    "hits10": 317,
+    "recall100": 0.12642712772173714,
+    "hits100": 970,
+    "users_hit_requests": 289,
+    "distinct10": 13957,
+    "catalog_coverage10": 0.007034998069496123,
+    "requests": 3138
+  },
+  "previous": {
+    "recall10": 0.036918651061520105,
+    "hit10": 0.08891013384321224,
+    "mrr10": 0.03569683450180582,
+    "ndcg10": 0.02499512166044705,
+    "map10": 0.01456898059426778,
+    "hits10": 308,
+    "recall100": 0.14302043448469764,
+    "hits100": 1145,
+    "users_hit_requests": 279,
+    "distinct10": 12916,
+    "catalog_coverage10": 0.006510284091539151,
+    "requests": 3138
+  },
+  "grid": [
+    {
+      "weights": [
+        0.25,
+        0.75,
+        0.0,
+        0.0
+      ],
+      "recall10": 0.03700842478896114,
+      "hit10": 0.09018483110261313,
+      "mrr10": 0.036832427893613365,
+      "ndcg10": 0.02543225990676898,
+      "map10": 0.01492824287848416,
+      "hits10": 306,
+      "recall100": 0.14180623361227496,
+      "hits100": 1161,
+      "users_hit_requests": 283,
+      "distinct10": 12824,
+      "catalog_coverage10": 0.006463911674659188,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "recall10": 0.035066138783955,
+      "hit10": 0.08572339069471001,
+      "mrr10": 0.03326504598015114,
+      "ndcg10": 0.023590286608415067,
+      "map10": 0.013625044380757755,
+      "hits10": 294,
+      "recall100": 0.14432950864465574,
+      "hits100": 1160,
+      "users_hit_requests": 269,
+      "distinct10": 13102,
+      "catalog_coverage10": 0.006604037021318207,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "recall10": 0.037491248020727716,
+      "hit10": 0.09082217973231357,
+      "mrr10": 0.03478722166580675,
+      "ndcg10": 0.02464511461120441,
+      "map10": 0.013898681861385587,
+      "hits10": 311,
+      "recall100": 0.1434594813239407,
+      "hits100": 1163,
+      "users_hit_requests": 285,
+      "distinct10": 13036,
+      "catalog_coverage10": 0.006570769852686929,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "recall10": 0.03613196857686836,
+      "hit10": 0.08859145952836202,
+      "mrr10": 0.03352731999959534,
+      "ndcg10": 0.024125402213037276,
+      "map10": 0.013850117399248255,
+      "hits10": 306,
+      "recall100": 0.1433908104545235,
+      "hits100": 1158,
+      "users_hit_requests": 278,
+      "distinct10": 12871,
+      "catalog_coverage10": 0.006487601931108734,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0.5,
+        0,
+        0.5,
+        0
+      ],
+      "recall10": 0.03668314651950958,
+      "hit10": 0.09018483110261313,
+      "mrr10": 0.035276993737796795,
+      "ndcg10": 0.02469808260474671,
+      "map10": 0.014170987969462506,
+      "hits10": 310,
+      "recall100": 0.14300296358006098,
+      "hits100": 1161,
+      "users_hit_requests": 283,
+      "distinct10": 12946,
+      "catalog_coverage10": 0.006525405531826095,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "recall10": 0.03799557366090925,
+      "hit10": 0.09050350541746335,
+      "mrr10": 0.035370193329084344,
+      "ndcg10": 0.02523233994459848,
+      "map10": 0.014536278991213132,
+      "hits10": 310,
+      "recall100": 0.14272629764620637,
+      "hits100": 1165,
+      "users_hit_requests": 284,
+      "distinct10": 12866,
+      "catalog_coverage10": 0.00648508169106091,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "recall10": 0.037521764650192725,
+      "hit10": 0.09050350541746335,
+      "mrr10": 0.03585389541412486,
+      "ndcg10": 0.025268809222107117,
+      "map10": 0.014688807837300581,
+      "hits10": 309,
+      "recall100": 0.14263352149657038,
+      "hits100": 1161,
+      "users_hit_requests": 284,
+      "distinct10": 12886,
+      "catalog_coverage10": 0.006495162651252206,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "recall10": 0.03664065661086288,
+      "hit10": 0.08986615678776291,
+      "mrr10": 0.03582329256325432,
+      "ndcg10": 0.025009619188400695,
+      "map10": 0.01461974316849465,
+      "hits10": 307,
+      "recall100": 0.14317364524938572,
+      "hits100": 1161,
+      "users_hit_requests": 282,
+      "distinct10": 12869,
+      "catalog_coverage10": 0.006486593835089605,
+      "requests": 3138
+    },
+    {
+      "weights": [
+        0,
+        0.5,
+        0,
+        0.5
+      ],
+      "recall10": 0.036295404125103146,
+      "hit10": 0.08795411089866156,
+      "mrr10": 0.036029672119538274,
+      "ndcg10": 0.024922237113965438,
+      "map10": 0.014616103585049911,
+      "hits10": 302,
+      "recall100": 0.14251757109904767,
+      "hits100": 1163,
+      "users_hit_requests": 276,
+      "distinct10": 12757,
+      "catalog_coverage10": 0.0064301404580183455,
+      "requests": 3138
+    }
+  ],
+  "choice": {
+    "weights": [
+      0,
+      0,
+      0.5,
+      0.5
+    ],
+    "recall10": 0.037521764650192725,
+    "hit10": 0.09050350541746335,
+    "mrr10": 0.03585389541412486,
+    "ndcg10": 0.025268809222107117,
+    "map10": 0.014688807837300581,
+    "hits10": 309,
+    "recall100": 0.14263352149657038,
+    "hits100": 1161,
+    "users_hit_requests": 284,
+    "distinct10": 12886,
+    "catalog_coverage10": 0.006495162651252206,
+    "requests": 3138
+  },
+  "gate": {
+    "margin": 0.3,
+    "rescued": 13,
+    "lost": 6,
+    "net": 7,
+    "exposures": 4001,
+    "mean": 11.851816443594647
+  },
+  "criterion": "dev Hit@10, NDCG@10 >= 98% of gate-only, tie by NDCG@10",
+  "budget": [
+    3000,
+    210,
+    100,
+    10
+  ],
+  "test": [
+    "early",
+    "later",
+    "extra"
+  ],
+  "sha256": {
+    "code/admission.py": "5bd0cdc7e4faa8ee648909451dcc17fb00e6356e25c13c41d25b1354e5d0acbd",
+    "code/heads.py": "0e801fcf6f50312b8689ab192040654d3f718fb5aeeaa8fed4da6fbdea1b3625",
+    "code/lock_policy.py": "692bd967a89a633ab7de1dca3ce7c2e62b90a55ead2726b1eacc906ca430791a",
+    "code/pool_inputs.py": "5ec3b7a58c2862b1bb34fa545fc2f917c547d25985b9f596787b81a545014f4e",
+    "code/scoring.py": "158ba9d55c6910149aa7b352e2928a4c156f57fed0fa8df0cb5569bb93f45f44",
+    "admission.lgb": "5a464a9b3a1a7f0d0ac213dd365f59471e2fb09de0224818d8ea589adcbb26fb",
+    "request.lgb": "12b5bd115c47cbbdb8087fcb2e595c30acae346438c17f0c838a70f3cfb144e7",
+    "residual.lgb": "c9bcd99902768f574641e60ae59fc4cd938cfa55ccc9af86e0a6f9e9767a8883",
+    "weighted.lgb": "f3e989cb284d0570c3d1a1dd9c72c9fd9888c8e43d6290ef8de2e325d880d400",
+    "joint-1203.pt": "a9479d47ea7e3537cbd991bbb64990379b55e7e9081dcff22f63c6e7b07a7162",
+    "joint-1204.pt": "8ae388e198e77e19af560b39fa0da4dfb8e95c27e37723957456f81c3a0b8489",
+    "joint-1205.pt": "726e435eb2e843ead4623e373dde8ceb35c6d512ec3187c9c9351b1364324ff7",
+    "joint.pt": "010b3b7233a5020ee48e13ede233ab17c2eee2a11537c0392d2d8a05e3e9e922",
+    "diverse.so": "68afcb10bdc92e29909fbdeb0a928424668c6ee4102e9d62b09ba40a569ddebd",
+    "gate.json": "4784e48c4501de221217a90b59a5e8bf5aae99f9d0097ef2c2257d5d6bbb67c4",
+    "$JOINT/cal-joint.txt": "53d2e48342333bcd8f589918470ce1c66ed83873e44fc09b2af259fa3205516c",
+    "$SOURCE/frozen.json": "ada0b22a0ca6c0955e43623b7e092b86b3e777c36ea7ffa4e969202bc69cf07b",
+    "$SOURCE/scripts/decision.py": "fcdcacd1d9d6bc1b5a1eb46d9008825a2695f1a27989b157b30b7cef3f3bb9fa"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "grid": [
+    {
+      "margin": -0.6,
+      "rescued": 18,
+      "lost": 20,
+      "net": -2,
+      "exposures": 3993,
+      "mean": 21.45538559592097
+    },
+    {
+      "margin": -0.3,
+      "rescued": 18,
+      "lost": 13,
+      "net": 5,
+      "exposures": 4004,
+      "mean": 19.524537922243468
+    },
+    {
+      "margin": 0.0,
+      "rescued": 17,
+      "lost": 11,
+      "net": 6,
+      "exposures": 4002,
+      "mean": 16.04365838113448
+    },
+    {
+      "margin": 0.3,
+      "rescued": 13,
+      "lost": 6,
+      "net": 7,
+      "exposures": 4001,
+      "mean": 11.851816443594647
+    },
+    {
+      "margin": 0.6,
+      "rescued": 10,
+      "lost": 3,
+      "net": 7,
+      "exposures": 3994,
+      "mean": 8.082536647546208
+    },
+    {
+      "margin": 0.9,
+      "rescued": 8,
+      "lost": 1,
+      "net": 7,
+      "exposures": 3984,
+      "mean": 4.736775015933715
+    },
+    {
+      "margin": 1.2,
+      "rescued": 4,
+      "lost": 1,
+      "net": 3,
+      "exposures": 3970,
+      "mean": 2.5274059910771194
+    },
+    {
+      "margin": 1.6,
+      "rescued": 2,
+      "lost": 1,
+      "net": 1,
+      "exposures": 3958,
+      "mean": 1.021351179094965
+    },
+    {
+      "margin": 2.0,
+      "rescued": 1,
+      "lost": 1,
+      "net": 0,
+      "exposures": 3952,
+      "mean": 0.4894837476099426
+    }
+  ],
+  "selected": {
+    "margin": 0.3,
+    "rescued": 13,
+    "lost": 6,
+    "net": 7,
+    "exposures": 4001,
+    "mean": 11.851816443594647
+  },
+  "fit": 5601,
+  "dev": 3138
+}
