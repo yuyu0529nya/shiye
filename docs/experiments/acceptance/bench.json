@@ -1,0 +1,45 @@
+{
+  "seed": 6321,
+  "requests": 512,
+  "warmup": 32,
+  "candidates": 210,
+  "threads": 1,
+  "scope": "ready features to raw top 100, before diversity and slot 10",
+  "python": "3.10.12",
+  "lightgbm": "4.6.0",
+  "numpy": "2.2.6",
+  "cpu": "Intel(R) Xeon(R) Gold 6448Y",
+  "models": {
+    "prior": 128987,
+    "weighted": 165493,
+    "request": 176611,
+    "residual": 81175,
+    "exposure": 207515,
+    "ctr": 344923,
+    "random": 197655
+  },
+  "base": {
+    "model_bytes": 552266,
+    "mean_cpu_ms": 2.2572552890625,
+    "mean_ms": 2.2543618203125,
+    "p50_ms": 2.2647105,
+    "p95_ms": 2.4381011999999997,
+    "p99_ms": 2.51392911
+  },
+  "exposure": {
+    "model_bytes": 759781,
+    "mean_cpu_ms": 3.2063894707031246,
+    "mean_ms": 3.2032169765625,
+    "p50_ms": 3.185011,
+    "p95_ms": 3.44936465,
+    "p99_ms": 3.615542509999999
+  },
+  "full": {
+    "model_bytes": 1302359,
+    "mean_cpu_ms": 5.295535298828125,
+    "mean_ms": 5.2926343515625,
+    "p50_ms": 5.3285160000000005,
+    "p95_ms": 5.8346951,
+    "p99_ms": 5.982669799999999
+  }
+}
