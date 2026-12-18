@@ -1,0 +1,161 @@
+{
+  "primary": {
+    "requests": 4775,
+    "clicks": 18952,
+    "separate_session_requests": 4213,
+    "fields": [
+      "hits10",
+      "hits100",
+      "separate_hits10",
+      "outside3000_hits10"
+    ],
+    "counts": {
+      "reference": [
+        431,
+        1513,
+        370,
+        0
+      ],
+      "original210": [
+        441,
+        1940,
+        379,
+        0
+      ],
+      "drop_new": [
+        455,
+        1936,
+        391,
+        0
+      ],
+      "joint": [
+        455,
+        1942,
+        391,
+        0
+      ],
+      "explore": [
+        457,
+        1943,
+        393,
+        3
+      ],
+      "force": [
+        425,
+        1942,
+        368,
+        11
+      ]
+    },
+    "gained_by_explore_vs_reference": {
+      "previous100": 58,
+      "previous3000_only": 22,
+      "outside3000": 3
+    },
+    "net_hits_per_1000": {
+      "joint_vs_reference": [
+        5.026178010471204,
+        0.39077856301430747,
+        9.740117705252784
+      ],
+      "explore_vs_joint": [
+        0.418848167539267,
+        -0.39831959594391175,
+        1.2817979480784254
+      ],
+      "explore_vs_reference": [
+        5.445026178010472,
+        0.6394512357767773,
+        10.362995988103638
+      ]
+    }
+  },
+  "recheck": {
+    "requests": 6167,
+    "clicks": 24278,
+    "separate_session_requests": 5814,
+    "fields": [
+      "hits10",
+      "hits100",
+      "separate_hits10",
+      "outside3000_hits10"
+    ],
+    "counts": {
+      "reference": [
+        456,
+        1612,
+        419,
+        0
+      ],
+      "original210": [
+        445,
+        2128,
+        411,
+        0
+      ],
+      "drop_new": [
+        450,
+        2074,
+        414,
+        0
+      ],
+      "joint": [
+        450,
+        2089,
+        414,
+        0
+      ],
+      "explore": [
+        453,
+        2090,
+        417,
+        3
+      ],
+      "force": [
+        428,
+        2088,
+        394,
+        13
+      ]
+    },
+    "gained_by_explore_vs_reference": {
+      "previous100": 63,
+      "previous3000_only": 22,
+      "outside3000": 3
+    },
+    "net_hits_per_1000": {
+      "joint_vs_reference": [
+        -0.9729203826820172,
+        -4.954823630497236,
+        3.154163195606708
+      ],
+      "explore_vs_joint": [
+        0.4864601913410086,
+        0.0,
+        1.1074460165770998
+      ],
+      "explore_vs_reference": [
+        -0.4864601913410086,
+        -4.520342282691186,
+        3.6767170004731122
+      ]
+    }
+  },
+  "pooled_per_1000": {
+    "joint_vs_reference": [
+      1.6450374702979345,
+      -1.4425588566827428,
+      4.713420225431343
+    ],
+    "explore_vs_joint": [
+      0.4569548528605374,
+      0.0,
+      0.9455370650529501
+    ],
+    "explore_vs_reference": [
+      2.1019923231584716,
+      -1.008039232134412,
+      5.218772583784157
+    ]
+  }
+}
