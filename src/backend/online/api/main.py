@@ -27,7 +27,7 @@ from pydantic import BaseModel, Field
 
 from backend.online.metrics_snapshot import load_metrics_snapshot, MetricsVersionMismatch
 from backend.online.config import DEFAULT_GBDT_TOPN, DEFAULT_RECALL_RANK_CAP
-from backend.online.recommendation_experiment import COOKIE, RecommendationExperiment
+from backend.online.recommendation_experiment import RecommendationExperiment
 from backend.online.sequence_experiment import SequenceExperiment
 
 BASE_DIR = Path(__file__).resolve().parents[4]
@@ -602,12 +602,19 @@ def create_app(
 	experiment_dir = os.getenv("QILIN_AB_DIR")
 	experiment = None
 	sequence = os.getenv("QILIN_AB_SEQUENCE")
+	realtime = os.getenv("QILIN_REALTIME_DIR")
+	if realtime and not sequence:
+		raise ValueError("Realtime mode requires the sequence baseline")
 	if sequence:
 		if not experiment_dir or not ctx.text_baseline or any(os.getenv(k) for k in (
 			"QILIN_AB_QWEN4_PORT", "QILIN_AB_ATTENTION_PORT", "QILIN_AB_HISTORY_DIR"
 		)):
 			raise ValueError("Sequence A/B needs a baseline index, an events directory and no other treatment")
-		experiment = SequenceExperiment(Path(experiment_dir), Path(sequence))
+		if realtime:
+			from backend.online.realtime_feed import RealtimeFeed
+			experiment = RealtimeFeed(Path(experiment_dir), Path(sequence), Path(realtime))
+		else:
+			experiment = SequenceExperiment(Path(experiment_dir), Path(sequence))
 	elif experiment_dir and ctx.text_baseline:
 		qwen4_port = os.getenv("QILIN_AB_QWEN4_PORT")
 		attention_port = os.getenv("QILIN_AB_ATTENTION_PORT")
@@ -782,7 +789,7 @@ def create_app(
 				refresh_key=str(refresh_key or ""),
 				exclude_note_ids=exclude_ids,
 			)
-			in_test = experiment is not None and ab and scene == "rec"
+			in_test = experiment is not None and (ab or realtime) and scene == "rec"
 			if in_test and isinstance(experiment, SequenceExperiment):
 				payload = experiment.serve(request, response, pipeline, **params)
 			else:
@@ -816,7 +823,7 @@ def create_app(
 		if experiment is None:
 			raise HTTPException(status_code=404, detail="Recommendation experiment is disabled")
 		try:
-			experiment.record(request.cookies.get(COOKIE), [(event.token, event.kind) for event in events])
+			experiment.record(request.cookies.get(experiment.cookie_name), [(event.token, event.kind) for event in events])
 		except ValueError as error:
 			raise HTTPException(status_code=400, detail=str(error)) from error
 		except sqlite3.Error as error:

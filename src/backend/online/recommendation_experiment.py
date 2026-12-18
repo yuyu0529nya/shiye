@@ -22,7 +22,8 @@ QWEN4_EXPERIMENT = "rec-qwen4-top10-v1"
 ATTENTION_EXPERIMENT = "rec-qwen4-attention-top10-v1"
 HISTORY_EXPERIMENT = "rec-qwen4-history-top10-v1"
 SEQUENCE_EXPERIMENT = "rec-sequence-mild-v1"
-EXPERIMENTS = (EXPERIMENT, QWEN4_EXPERIMENT, ATTENTION_EXPERIMENT, HISTORY_EXPERIMENT, SEQUENCE_EXPERIMENT)
+REALTIME_EXPERIMENT = "rec-realtime-preview-v1"
+EXPERIMENTS = (REALTIME_EXPERIMENT, EXPERIMENT, QWEN4_EXPERIMENT, ATTENTION_EXPERIMENT, HISTORY_EXPERIMENT, SEQUENCE_EXPERIMENT)
 ATTENTION_WEIGHT = 0.5
 COOKIE = "shiye_experiment_visitor"
 TOKEN_LIFETIME = 3600
@@ -38,6 +39,8 @@ CREATE TABLE IF NOT EXISTS impressions (
 
 
 class RecommendationExperiment:
+    cookie_name = COOKIE
+
     def __init__(self, directory: Path, scorer_port: int, *, qwen4_port: int | None = None,
                  qwen4_timeout: float = 3.0, qwen4_weight: float = 0.6,
                  attention_port: int | None = None, attention_timeout: float = 1.25):
@@ -90,10 +93,10 @@ class RecommendationExperiment:
         return "control" if bucket < 128 else "treatment"
 
     def identify(self, request, response):
-        visitor = self.visitor(request.cookies.get(COOKIE))
+        visitor = self.visitor(request.cookies.get(self.cookie_name))
         if visitor is None:
             visitor = secrets.token_hex(16)
-            response.set_cookie(COOKIE, self.sign(["visitor", visitor]), max_age=90 * 86400,
+            response.set_cookie(self.cookie_name, self.sign(["visitor", visitor]), max_age=90 * 86400,
                                 httponly=True, samesite="lax", secure=request.url.scheme == "https")
         response.headers["Cache-Control"] = "private, no-store"
 

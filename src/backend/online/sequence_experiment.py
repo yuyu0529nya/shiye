@@ -39,6 +39,8 @@ def mild(ids, scores, topic, subtopic, counts, seen):
 
 
 class SequenceExperiment(RecommendationExperiment):
+    history_arm = "treatment"
+
     def __init__(self, directory, release):
         import numpy as np
         with np.load(release, allow_pickle=False) as pack:
@@ -73,11 +75,11 @@ class SequenceExperiment(RecommendationExperiment):
         # Only actual B views affect B. A refresh must never use offline test labels.
         counts, seen = {}, set()
         if ids:
-            params = [visitor, self.name, int(time.time()) - 86400, *ids]
+            params = [visitor, self.name, self.history_arm, int(time.time()) - 86400, *ids]
             with closing(self.connect()) as db:
                 for note, n, mine in db.execute("""
                     SELECT note_idx, COUNT(*), MAX(visitor = ?) FROM impressions
-                    WHERE experiment = ? AND served = 'treatment' AND exposed_at >= ?
+                    WHERE experiment = ? AND served = ? AND exposed_at >= ?
                     AND note_idx IN (""" + ",".join("?" for _ in ids) + ") GROUP BY note_idx", params):
                     counts[note] = n
                     if mine:
